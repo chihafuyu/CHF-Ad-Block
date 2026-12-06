@@ -8,10 +8,10 @@
 ! Issues: https://github.com/chihafuyu/CHF-Ad-Block/issues
 ! Disclaimer: https://github.com/chihafuyu/CHF-Ad-Block/blob/main/README.md#disclaimer
 ! Expires: 4 days
-! Last modified: 06 Dec 2026 05:54 UTC
-! Version: 2026.1206.0554.16
+! Last modified: 06 Dec 2026 09:12 UTC
+! Version: 2026.1206.0912.20
 ! Syntax: AdBlock
-! Number of entries: 1348
+! Number of entries: 1357
 !
 
 ||00347.apps.outfit7.com^
@@ -893,6 +893,7 @@
 ||ocsp.sectigo.com^
 ||ofa-b-sub.osp.opera.software^
 ||ofa-sub.osp.opera.software^
+||om.tracking.miui.com^
 ||omapp.b-cdn.net^
 ||omappapi.com^
 ||omes-sec.heytapmobile.com^
@@ -942,6 +943,8 @@
 ||plugin.ucads.ucweb.com^
 ||pmir.3g.qq.com^
 ||pmp-cdn.modengs.net^
+||pn-sdkconfig-bak.onetrack.mi.com^
+||pn-tracking-bak.onetrack.mi.com^
 ||pns-sdk.opera-api.com^
 ||pokkt.com^
 ||port.sec.intl.miui.com^
@@ -971,6 +974,7 @@
 ||pubserver1.bizport.cn^
 ||pubserver10.bizport.cn^
 ||pubserver8.bizport.cn^
+||pubsub.googleapis.com^
 ||push-api.duowan.com^
 ||push-api.olaparty.com^
 ||push-api.yy.com^
@@ -1053,6 +1057,11 @@
 ||sdkconfig.ad.intl.xiaomi.com^
 ||sdkconfig.ad.rus.xiaomi.com^
 ||sdkconfig.ad.xiaomi.com^
+||sdkconfig.eu.xiaomi.com^
+||sdkconfig.india.xiaomi.com^
+||sdkconfig.intl.xiaomi.com^
+||sdkconfig.rus.xiaomi.com^
+||sdkconfig.xiaomi.com^
 ||sdkserver-dra.op.hicloud.com^
 ||search.browser.miui.com^
 ||sec-cdn.static.intl.xiaomi.net^

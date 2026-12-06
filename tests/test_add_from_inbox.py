@@ -49,6 +49,23 @@ def test_extract_issue_form_section_only() -> None:
     assert inbox.extract_candidates(text) == ["ads.example.com", "||tracker.example.net^"]
 
 
+def test_extract_splits_space_separated_single_line() -> None:
+    # The workflow_dispatch form is a single-line input on GitHub, so
+    # several bare domains may arrive separated by spaces/commas.
+    text = "a.example.com b.example.com, c.example.com; d.example.com"
+    assert inbox.extract_candidates(text) == [
+        "a.example.com",
+        "b.example.com",
+        "c.example.com",
+        "d.example.com",
+    ]
+
+
+def test_extract_keeps_url_line_whole_and_drops_bullets() -> None:
+    text = "- a.example.com\n- https://b.example.com/x?y=1,z=2\n"
+    assert inbox.extract_candidates(text) == ["a.example.com", "https://b.example.com/x?y=1,z=2"]
+
+
 def test_extract_false_positive_form_section_only() -> None:
     text = (
         "### Blocked domain(s)\n\n"

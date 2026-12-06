@@ -25,7 +25,7 @@ python tools/validate_blocklist.py
 - Accepts a bare domain, a full URL, or a pasted `||domain^` rule. Scheme, path and port are stripped from URLs and the host is lowercased.
 - `www.` is kept exactly as given, because `||www.example.com^` does not cover the bare `example.com`.
 - A pasted rule must already be a pure domain rule. Path rules such as `||example.com/ads` are rejected instead of being widened to the whole domain. IP literals and wildcard hosts are rejected too.
-- Domains already present anywhere in the file are skipped, never duplicated. Invalid input aborts before anything is written.
+- Domains already present anywhere in the file are rejected (reported and not added again), never duplicated. Invalid input aborts before anything is written.
 - Only domains that resolve in DNS are added; non-resolving domains are reported and skipped. Pass `--no-check-alive` to skip that check (offline use).
 - The header (`! Number of entries:`, `! Last modified:`, and `! Version:`) is refreshed automatically whenever domains are added. If you edit `CHF-Ad-Block.txt` by hand instead, refresh it afterwards with `python tools/validate_blocklist.py --fix-entries CHF-Ad-Block.txt` — the validator rejects a stale entries count.
 - The list is a single alphabetically sorted set of rules with no section headers; new domains are inserted at their alphabetical position. With `--file`, use one domain per line (blank lines and `#` comments in that input file are ignored).
@@ -65,9 +65,9 @@ A domain is removed only on a permanent DNS failure (NXDOMAIN-style). Transient 
 
 ### Quick add from your phone (GitHub)
 
-No PC needed — GitHub Actions does the processing. The fastest way on mobile is the issue template: open a new issue, choose **Add domain(s)**, paste one domain per line into "Domains to add", and submit. The workflow checks each domain against DNS, inserts the resolving ones into `CHF-Ad-Block.txt` on a branch, validates the result, and opens a pull request for your review; merging that pull request is what actually applies the domains. It then comments the outcome (added / already present / does not resolve / invalid) and the pull request link on the issue and closes it. Anyone can submit either template — submissions only ever become review pull requests, and nothing reaches the main branch without a maintainer merge.
+No PC needed — GitHub Actions does the processing. The fastest way on mobile is the issue template: open a new issue, choose **Add domain(s)**, paste one domain per line into "Domains to add", and submit. The workflow checks each domain against DNS, inserts the resolving ones into `CHF-Ad-Block.txt` on a branch, validates the result, and opens a pull request for your review; merging that pull request is what actually applies the domains. It then comments the outcome (added / rejected as already present / does not resolve / invalid) and the pull request link on the issue and closes it. Anyone can submit either template — submissions only ever become review pull requests, and nothing reaches the main branch without a maintainer merge.
 
-The same flow is available from the **Actions** tab via the "Add domains" workflow's **Run workflow** button, where you paste the domains into the form instead. For either path, make sure repository Settings → Actions → General → **Workflow permissions** allows read and write access, otherwise the workflow token cannot push the branch, open the pull request, or comment on the issue.
+The same flow is available from the **Actions** tab via the "Add domains" workflow's **Run workflow** button, where you paste the domains into the form instead. For either path, make sure repository Settings → Actions → General → **Workflow permissions** allows read and write access, otherwise the workflow token cannot push the branch, open the pull request, or comment on the issue. Note that the Run workflow form's domain box is a single-line GitHub input that cannot be enlarged from this repository, so separate multiple domains there with spaces or commas — or use the issue template's large text area for a one-per-line list.
 
 ### Report a false positive
 
@@ -78,7 +78,7 @@ If a listed domain breaks a website or app, open an issue and choose the **False
 `CHF-Ad-Block.txt` is built to be parsed by tiny firmware:
 
 - UTF-8, LF line endings, one rule per line, final newline.
-- **1,348 rules** in a single alphabetical list, ~34 KB, longest line 151 chars (use a ≥256-byte line buffer and stream the file; no need to load it all into RAM — 16 MB flash / 8 MB PSRAM is far more than this file needs).
+- Rules in a single alphabetical list (use a ≥256-byte line buffer and stream the file; no need to load it all into RAM — 16 MB flash / 8 MB PSRAM is far more than this file needs).
 - Every rule matches exactly `||a-domain.com^`: strip the leading `||` and trailing `^`, then block that domain (and, following AdGuard semantics, its subdomains — note exact-match parsers still work because subdomain rules are kept as their own lines).
 - Skip the first `[Adblock Plus]` line and the `!` metadata lines at the top of the file; there are no comment lines.
 - There are no exceptions, regexes, paths, `$app` options, IP literals or wildcard hostnames to interpret.

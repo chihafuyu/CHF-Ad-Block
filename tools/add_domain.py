@@ -211,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
     new_lines, added, skipped = insert_domains(lines, normalized)
 
     for domain in skipped:
-        print(f"already present, skipped: ||{domain}^")
+        print(f"rejected (already in main list): ||{domain}^")
     if not added:
         print("Nothing to add.")
         return 0

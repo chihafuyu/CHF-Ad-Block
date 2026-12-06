@@ -36,13 +36,30 @@ _HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
 SECTION_HEADINGS = ("domains to add", "blocked domain")
 
 
+def _split_candidate_line(line: str) -> list[str]:
+    """Split one candidate line into individual candidates.
+
+    Lines are normally one domain each, but the single-line
+    ``workflow_dispatch`` form cannot hold line breaks, so bare
+    space/comma/semicolon-separated domains on one line are split too.
+    Lines containing a URL (``://``) are kept whole, as are their paths.
+    A leading markdown bullet (``- ``) is dropped.
+    """
+    value = line[1:].strip() if line.startswith("- ") else line
+    if "://" in value:
+        return [value]
+    return [token for token in re.split(r"[\s,;]+", value) if token]
+
+
 def extract_candidates(text: str) -> list[str]:
     """Extract raw candidate lines from inbox *text*.
 
     HTML comments are stripped. If a ``### Domains to add`` heading (add
     form) or ``### Blocked domain(s)`` heading (false-positive form)
     exists, only lines under it (until the next heading) are candidates;
-    otherwise every non-empty, non-comment line is.
+    otherwise every non-empty, non-comment line is. Each candidate line
+    may carry several bare domains separated by spaces or commas (see
+    ``_split_candidate_line``).
     """
     cleaned = _HTML_COMMENT_RE.sub("", text)
     candidates: list[str] = []
@@ -60,7 +77,7 @@ def extract_candidates(text: str) -> list[str]:
         if found_section and not in_section:
             continue
         if line:
-            candidates.append(line)
+            candidates.extend(_split_candidate_line(line))
     return candidates
 
 
@@ -100,7 +117,7 @@ def format_report_md(report: dict[str, list[str]]) -> str:
     """Render a processing *report* as a short GitHub-flavored summary."""
     sections = (
         ("Added", report["added"]),
-        ("Already present, skipped", report["already_present"]),
+        ("Rejected (already in main list)", report["already_present"]),
         ("Does not resolve, skipped", report["dead"]),
         ("Invalid, skipped", report["invalid"]),
     )
