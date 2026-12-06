@@ -8,10 +8,10 @@
 ! Issues: https://github.com/chihafuyu/CHF-Ad-Block/issues
 ! Disclaimer: https://github.com/chihafuyu/CHF-Ad-Block/blob/main/README.md#disclaimer
 ! Expires: 4 days
-! Last modified: 06 Dec 2026 09:12 UTC
-! Version: 2026.1206.0912.20
+! Last modified: 06 Dec 2026 11:49 UTC
+! Version: 2026.1206.1149.49
 ! Syntax: AdBlock
-! Number of entries: 1357
+! Number of entries: 1376
 !
 
 ||00347.apps.outfit7.com^
@@ -47,6 +47,7 @@
 ||activity.hybrid.xiaomi.com^
 ||activity.netroam.mihome.xiaomi.net^
 ||activity.umeng.com^
+||ad-cdn.allsaints.tv^
 ||ad.doubleclick.net^
 ||ad.quickapp.hybrid.xiaomi.com^
 ||adapac.cmcm.com^
@@ -81,6 +82,7 @@
 ||adsdk.cmcm.com^
 ||adsmgmt.visionplus.id^
 ||adtiming.com^
+||adv-sg.adweave.cc^
 ||adv.l7.34.sec.miui.com^
 ||adv.sec.intl.miui.com^
 ||adv.sec.miui.com^
@@ -160,6 +162,7 @@
 ||api.collect.data.intl.miui.com^
 ||api.content.intl.miui.com^
 ||api.d.xiaomi.com^
+||api.dramaverses.com^
 ||api.fortumo.com^
 ||api.gallery.intl.miui.com^
 ||api.game-sdk.com^
@@ -211,6 +214,7 @@
 ||app.chat.global.xiaomi.net^
 ||app.chat.xiaomi.net^
 ||app.greengurad.sec.miui.com^
+||app.opstatics.com^
 ||app.umeng.com^
 ||appcenter-13.tclclouds.com^
 ||appconf-ocs-sgp.heytapdl.com^
@@ -324,11 +328,13 @@
 ||chong.sec.miui.com^
 ||cic.umeng.com^
 ||cl-data-id.ads.heytapmobi.com^
+||cl-data-id.ads.heytapmobile.com^
 ||client-uc.heytapmobi.com^
 ||client.wns.windows.com^
 ||clinic.cmcm.com^
 ||cloud-collector.eu.newrelic.com^
 ||cloud-collector.newrelic.com^
+||cloudconf-app-id.heytapmobile.com^
 ||cloudcuber.com^
 ||cloudi-sg.browser.heytapmobile.com^
 ||cloudimagesa.com^
@@ -411,6 +417,7 @@
 ||data.sec.miui.com^
 ||datacollector-dra.dt.hicloud.com^
 ||datacollector-dre.dt.hicloud.com^
+||dc-dragate-sg.heytapmobile.com^
 ||dcintl.push.heytapmobile.com^
 ||dcintl1.push.heytapmobile.com^
 ||default.tracking.miui.com^
@@ -801,6 +808,7 @@
 ||mcc.russia.inf.miui.com^
 ||mcgw.alipay.com^
 ||mdp-appconf-sg.heytapdl.com^
+||mdp-usertrace-sg.heytapmobile.com^
 ||media.adaware.com^
 ||media.cmcm.com^
 ||message.cmcm.com^
@@ -887,6 +895,9 @@
 ||o-ws-bts-ali-id.ihago.net^
 ||o446669.ingest.sentry.io^
 ||oa.cmcm.com^
+||obus-conf-sg.heytapmobile.com^
+||obus-dctech-sg.heytapmobile.com^
+||obus-sg.dc.heytapmobile.com^
 ||oca.telemetry.microsoft.com^
 ||ocsp.entrust.net^
 ||ocsp.pki.goog^
@@ -1063,6 +1074,7 @@
 ||sdkconfig.rus.xiaomi.com^
 ||sdkconfig.xiaomi.com^
 ||sdkserver-dra.op.hicloud.com^
+||sea-log-rcv.vansound.com^
 ||search.browser.miui.com^
 ||sec-cdn.static.intl.xiaomi.net^
 ||sec.umeng.com^
@@ -1082,9 +1094,11 @@
 ||settings-sandbox.data.microsoft.com^
 ||settings-win.data.microsoft.com^
 ||sf-tb-sg.ibytedtos.com^
+||sg-o-cms-ps.allsaints.tv^
 ||sg.napi.ucweb.com^
 ||sg.tdatamaster.com^
 ||sgfp.tongdun.net^
+||sgp-log.nhaccuatui.com^
 ||sgp-mobile-sec-heytapmobi-pubgw-1205822126.ap-southeast-1.elb.amazonaws.com^
 ||sgp-opush-heytapmobile-nlb2-bc73173f05f5fee9.elb.ap-southeast-1.amazonaws.com^
 ||sgp-opush-heytapmobile-pubgw-2070388785.ap-southeast-1.elb.amazonaws.com^
@@ -1093,6 +1107,7 @@
 ||shepherd.sb.avast.com^
 ||shortintl.push.heytapmobile.com^
 ||sis.jpush.io^
+||slb-apisnd-in.heytapmobile.com^
 ||slivee.com^
 ||smartadserver.com^
 ||smartcardf.apps.coloros.com^
@@ -1224,6 +1239,8 @@
 ||u888.v.bsclink.cn^
 ||ubdc2016.umeng.com^
 ||ubdc2017.umeng.com^
+||uc-client-sg.heytapmobile.com^
+||uc-track-gl.heytapmobi.com^
 ||uc.cmcm.com^
 ||uc.ucweb.com^
 ||uc1.ucweb.com^
@@ -1294,6 +1311,8 @@
 ||videoclipf.apps.coloros.com^
 ||videosnap.like.video^
 ||vjs.zencdn.net^
+||vod-license-m.bytepluscdn.com^
+||vod-settings.byteplusvod.com^
 ||vod.cnbcindonesia.com^
 ||vod.cnnindonesia.com^
 ||vod.detik.com^
