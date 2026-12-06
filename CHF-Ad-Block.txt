@@ -8,10 +8,10 @@
 ! Issues: https://github.com/chihafuyu/CHF-Ad-Block/issues
 ! Disclaimer: https://github.com/chihafuyu/CHF-Ad-Block/blob/main/README.md#disclaimer
 ! Expires: 4 days
-! Last modified: 06 Dec 2026 13:56 UTC
-! Version: 2026.1206.1356.31
+! Last modified: 06 Dec 2026 15:04 UTC
+! Version: 2026.1206.1504.34
 ! Syntax: AdBlock
-! Number of entries: 1398
+! Number of entries: 1412
 !
 
 ||00347.apps.outfit7.com^
@@ -157,6 +157,7 @@
 ||api.adaether.com^
 ||api.ads.oppomobile.com^
 ||api.appodealx.com^
+||api.aurogon.intl.miui.com^
 ||api.bidmachine.io^
 ||api.bing.com^
 ||api.browser.intl.miui.com^
@@ -269,6 +270,7 @@
 ||betaqywx.cmcm.com^
 ||betasapmiddle.cmcm.com^
 ||bi.cmcm.com^
+||bigdata-onetrack05-pri-alisgp.alb.xiaomi.com^
 ||bizible.com^
 ||bizibly.com^
 ||bjim64.jpush.cn^
@@ -552,6 +554,7 @@
 ||game.cmcm.com^
 ||gamebox.sec.intl.miui.com^
 ||gamebox.sec.miui.com^
+||gamecenter.api.intl.miui.com^
 ||gamecenter.run^
 ||games.cmcm.com^
 ||games.outfit7.com^
@@ -586,6 +589,7 @@
 ||grs.dbankcloud.asia^
 ||grs.dbankcloud.cn^
 ||grs.dbankcloud.com^
+||grs.dbankcloud.eu^
 ||grs.hicloud.com^
 ||gstat.pandora.xiaomi.com^
 ||guce.oath.com^
@@ -629,6 +633,7 @@
 ||httpdns-push.heytapmobile.com^
 ||httpdns.browser.miui.com^
 ||httpdns.gslb.yy.com^
+||httpdns.yunxinfw.com^
 ||https-api-hk.bigolive.tv^
 ||https-api.bigolive.tv^
 ||huanju.cn^
@@ -763,6 +768,7 @@
 ||license.vod2.myqcloud.com^
 ||lijit.com^
 ||likelbs.dinoyy.xyz^
+||link-ga-sg-ipv6.yunxinfw.com^
 ||liteapi.ekatox.com^
 ||litemsg.ekatox.com^
 ||litestatis.ekatox.com^
@@ -831,6 +837,7 @@
 ||metric-api.eu.newrelic.com^
 ||metric-api.newrelic.com^
 ||metrics-dra.dt.dbankcloud.cn^
+||metrics-dra.dt.dbankcloud.com^
 ||metrics-dra.dt.hicloud.com^
 ||metrics.api.drift.com^
 ||metrics.data.hicloud.com^
@@ -904,6 +911,7 @@
 ||novelfm.snssdk.com^
 ||ns-715.awsdns-25.net^
 ||nsp-logservice-hiview-p08-dra.obs.ap-southeast-3.myhuaweicloud.com^
+||nx-sg-v4.mentamob.com^
 ||o-gl-id.ihago.net^
 ||o-gl-static.ihago.net^
 ||o-id.ihago.net^
@@ -1031,6 +1039,7 @@
 ||reader.browser.miui.com^
 ||realtime-jawa.qiscus.com^
 ||realtime.icecyber.org^
+||receive-us.solar-engine.com^
 ||receiver-metis.infeng.site^
 ||recommend.liveme.cmcm.com^
 ||redir.metaservices.microsoft.com^
@@ -1111,7 +1120,10 @@
 ||settings-sandbox.data.microsoft.com^
 ||settings-win.data.microsoft.com^
 ||sf-tb-sg.ibytedtos.com^
+||sg-afp.apitd.net^
 ||sg-o-cms-ps.allsaints.tv^
+||sg-td-menta-01-callback.advlion.com^
+||sg.global.market.xiaomi.com^
 ||sg.napi.ucweb.com^
 ||sg.tdatamaster.com^
 ||sgfp.tongdun.net^
@@ -1242,6 +1254,7 @@
 ||trading.assistant.miui.com^
 ||transfer.sec.miui.com^
 ||translator.cmcm.com^
+||trc.mediago.com^
 ||trontv.com^
 ||tsg.tdatamaster.com^
 ||tuser.info^
@@ -1294,6 +1307,7 @@
 ||us-aebridge.alibabacorp.com^
 ||us-east-1.route-1.000webhost.awex.io^
 ||us-ucdc-upaas.ucweb.com^
+||us.keyapi.micloud.xiaomi.net^
 ||us.log.slb.avlyun.com^
 ||us.statusapi.micloud.xiaomi.net^
 ||us.ynuf.aliapp.org^
