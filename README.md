@@ -8,7 +8,7 @@ The blocklist is a single file: [`CHF-Ad-Block.txt`](CHF-Ad-Block.txt), in AdGua
 
 | File | Purpose |
 | --- | --- |
-| [CHF-Ad-Block.txt](CHF-Ad-Block.txt) | The filter, AdGuard syntax (`\|\|domain^` rules only). Add its raw URL as a custom filter in AdGuard (Android / iOS / browser extension / AdGuard Home). |
+| [CHF-Ad-Block.txt](https://raw.githubusercontent.com/chihafuyu/CHF-Ad-Block/refs/heads/main/CHF-Ad-Block.txt) | The filter, AdGuard syntax (`\|\|domain^` rules only). Add its raw URL as a custom filter in AdGuard (Android / iOS / browser extension / AdGuard Home). |
 
 ## Adding a domain
 

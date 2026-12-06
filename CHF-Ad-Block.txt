@@ -8,10 +8,10 @@
 ! Issues: https://github.com/chihafuyu/CHF-Ad-Block/issues
 ! Disclaimer: https://github.com/chihafuyu/CHF-Ad-Block/blob/main/README.md#disclaimer
 ! Expires: 4 days
-! Last modified: 06 Dec 2026 02:08 UTC
-! Version: 2026.1206.0208.41
+! Last modified: 06 Dec 2026 05:54 UTC
+! Version: 2026.1206.0554.16
 ! Syntax: AdBlock
-! Number of entries: 1340
+! Number of entries: 1348
 !
 
 ||00347.apps.outfit7.com^
@@ -32,6 +32,7 @@
 ||a2f905133e04e4d35ade9cd4751dd35b-4fd69d4b6621dbbd.elb.us-east-1.amazonaws.com^
 ||aax-fe.amazon-adsystem.com^
 ||aax.amazon-adsystem.com^
+||aaxxgames.com^
 ||ab.cmcm.com^
 ||abccmproxy.cmcm.com^
 ||abroad-ad.kingsoft-office-service.com^
@@ -161,6 +162,7 @@
 ||api.d.xiaomi.com^
 ||api.fortumo.com^
 ||api.gallery.intl.miui.com^
+||api.game-sdk.com^
 ||api.game.intl.miui.com^
 ||api.glance.inmobi.com^
 ||api.iilab.cmcm.com^
@@ -580,6 +582,7 @@
 ||h5game.cmcm.com^
 ||h5game.ksmobile.com^
 ||hackrss.ksmobile.net^
+||hago-theme.aaxxgames.com^
 ||hajarloya.000webhostapp.com^
 ||haohuo.snssdk.com^
 ||hb-af.outfit7.com^
@@ -596,6 +599,7 @@
 ||hlog.hiido.com^
 ||hlslive.oclive.ksmobile.net^
 ||hlslive.zglive.ksmobile.net^
+||home.aaxxgames.com^
 ||home.cmcm.com^
 ||hot.browser.intl.miui.com^
 ||hot.browser.miui.com^
@@ -711,6 +715,7 @@
 ||jupiter.intl.sys.miui.com^
 ||jupiter.rus.sys.miui.com^
 ||jupiter.sys.miui.com^
+||jvliang-pi.aaxxgames.com^
 ||kaixindou.kaixindou.net^
 ||kayumanis.detik.com^
 ||kbntx.ch^
@@ -730,6 +735,7 @@
 ||launcher.meizu.com^
 ||lavasoft.com^
 ||lbs.map.qq.com^
+||leaping-theme.aaxxgames.com^
 ||learning.snssdk.com^
 ||ledger.bt.co^
 ||lg.api.xmpush.xiaomi.com^
@@ -813,6 +819,7 @@
 ||metrics6.dt.hicloud.com^
 ||midas-tracker.hellay.net^
 ||mimc.chat.xiaomi.net^
+||minigame-theme.aaxxgames.com^
 ||mintegral.net^
 ||mitv.tracking.india.miui.com^
 ||mitv.tracking.intl.miui.com^
@@ -1348,6 +1355,7 @@
 ||ynuf.aliapp.org^
 ||yourwebbars.com^
 ||yukbacaberita.com^
+||yyg-allsearch.aaxxgames.com^
 ||zcmglobal.v.bsgslb.cn^
 ||zebra.umeng.com^
 ||zen.yandex.com^
