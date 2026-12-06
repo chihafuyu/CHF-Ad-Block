@@ -64,7 +64,7 @@ def resolves(domain: str) -> bool:
     """Return True when *domain* resolves in DNS from this machine."""
     try:
         infos = socket.getaddrinfo(domain, None)
-    except (OSError, UnicodeError):
+    except OSError, UnicodeError:
         return False
     return bool(infos)
 

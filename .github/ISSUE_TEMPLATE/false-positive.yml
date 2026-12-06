@@ -1,0 +1,37 @@
+name: False positive
+description: A domain in CHF-Ad-Block breaks a website or app
+title: "[False positive] "
+body:
+  - type: textarea
+    id: domains
+    attributes:
+      label: Blocked domain(s)
+      description: One domain per line, exactly as shown in the AdGuard query log. URLs and ||domain^ rules are accepted.
+      placeholder: |
+        ads.example.com
+        tracker.example.net
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: What stops working?
+      description: The app or website name, and what happens (error message, blank page, failed login, ...).
+      placeholder: |
+        Example app on Android: tapping a button does nothing / server error
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (optional)
+      description: The AdGuard query log line, error text, or a description of a screenshot showing the blocked domain being requested.
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: Anything else. This text is not processed as domains.
+    validations:
+      required: false

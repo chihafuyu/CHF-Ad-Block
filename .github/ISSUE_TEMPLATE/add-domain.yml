@@ -1,0 +1,21 @@
+name: Add domain(s)
+description: Add ad/tracking domain(s) to CHF-Ad-Block. Processed automatically by GitHub Actions.
+title: "Add domains"
+body:
+  - type: textarea
+    id: domains
+    attributes:
+      label: Domains to add
+      description: One domain per line. URLs and ||domain^ rules are accepted. Domains that do not resolve in DNS are skipped.
+      placeholder: |
+        ads.example.com
+        tracker.example.net
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: Anything else the maintainer should know. This text is not processed as domains.
+    validations:
+      required: false

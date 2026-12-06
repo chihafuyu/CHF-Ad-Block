@@ -63,12 +63,22 @@ python tools/validate_blocklist.py
 
 A domain is removed only on a permanent DNS failure (NXDOMAIN-style). Transient resolver failures count as "unknown" and are always kept, and HTTP is never probed — a resolving domain is kept even if it serves no web page. The dry run is the default, so review the dead list before applying.
 
+### Quick add from your phone (GitHub)
+
+No PC needed — GitHub Actions does the processing. The fastest way on mobile is the issue template: open a new issue, choose **Add domain(s)**, paste one domain per line into "Domains to add", and submit. The workflow checks each domain against DNS, inserts the resolving ones into `CHF-Ad-Block.txt` on a branch, validates the result, and opens a pull request for your review; merging that pull request is what actually applies the domains. It then comments the outcome (added / already present / does not resolve / invalid) and the pull request link on the issue and closes it. Anyone can submit either template — submissions only ever become review pull requests, and nothing reaches the main branch without a maintainer merge.
+
+The same flow is available from the **Actions** tab via the "Add domains" workflow's **Run workflow** button, where you paste the domains into the form instead. For either path, make sure repository Settings → Actions → General → **Workflow permissions** allows read and write access, otherwise the workflow token cannot push the branch, open the pull request, or comment on the issue.
+
+### Report a false positive
+
+If a listed domain breaks a website or app, open an issue and choose the **False positive** template, then paste the blocked domain(s) exactly as shown in the query log. The workflow checks which of them are actually in `CHF-Ad-Block.txt` and opens a removal pull request for maintainer review; nothing is removed from the main branch until that pull request is merged. The workflow comments the outcome (removed / not in this list / invalid) on the issue, which stays open for discussion until the change is merged or closed by the maintainer.
+
 ### ESP32 (ESP32-S3-N16R8) use
 
 `CHF-Ad-Block.txt` is built to be parsed by tiny firmware:
 
 - UTF-8, LF line endings, one rule per line, final newline.
-- **1,340 rules** in a single alphabetical list, ~34 KB, longest line 151 chars (use a ≥256-byte line buffer and stream the file; no need to load it all into RAM — 16 MB flash / 8 MB PSRAM is far more than this file needs).
+- **1,348 rules** in a single alphabetical list, ~34 KB, longest line 151 chars (use a ≥256-byte line buffer and stream the file; no need to load it all into RAM — 16 MB flash / 8 MB PSRAM is far more than this file needs).
 - Every rule matches exactly `||a-domain.com^`: strip the leading `||` and trailing `^`, then block that domain (and, following AdGuard semantics, its subdomains — note exact-match parsers still work because subdomain rules are kept as their own lines).
 - Skip the first `[Adblock Plus]` line and the `!` metadata lines at the top of the file; there are no comment lines.
 - There are no exceptions, regexes, paths, `$app` options, IP literals or wildcard hostnames to interpret.

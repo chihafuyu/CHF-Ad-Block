@@ -53,7 +53,7 @@ def check_domain(domain: str) -> bool | None:
         infos = socket.getaddrinfo(domain, None)
     except socket.gaierror as exc:
         return False if exc.errno in _PERMANENT_ERRNOS else None
-    except (UnicodeError, ValueError):
+    except UnicodeError, ValueError:
         return False
     except OSError:
         return None

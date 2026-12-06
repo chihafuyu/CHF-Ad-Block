@@ -1,0 +1,94 @@
+name: Remove false-positive domains
+
+"on":
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: blocklist-write
+  cancel-in-progress: false
+
+jobs:
+  remove-domains:
+    if: >-
+      startsWith(github.event.issue.title, '[False positive]') ||
+      contains(github.event.issue.body, 'Blocked domain(s)')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+
+      - name: Extract candidates
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$ISSUE_BODY" > queue.txt
+
+      - name: Remove listed domains
+        run: |
+          set -euo pipefail
+          python tools/remove_domains.py --input queue.txt --report report.json --report-md report.md
+
+      - name: Validate blocklist
+        run: |
+          set -euo pipefail
+          python tools/validate_blocklist.py
+
+      - name: Commit to a branch
+        id: commit
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- CHF-Ad-Block.txt; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          BRANCH="remove-false-positives/issue-${ISSUE_NUMBER}-run-${RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add CHF-Ad-Block.txt
+          git commit -m "Remove false-positive domains via GitHub Actions"
+          git push origin "$BRANCH"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+
+      - name: Create pull request
+        id: pr
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ steps.commit.outputs.branch }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          PR_URL=$(gh pr create --base main --head "$BRANCH" --title "Remove false-positive domains from issue #${ISSUE_NUMBER}" --body-file report.md)
+          echo "url=$PR_URL" >> "$GITHUB_OUTPUT"
+          echo "$PR_URL"
+
+      - name: Comment result on issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+        run: |
+          set -euo pipefail
+          if [ -n "$PR_URL" ]; then
+            { cat report.md; echo; echo "Review and merge the pull request to apply these removals: $PR_URL"; } > issue-comment.md
+          else
+            cp report.md issue-comment.md
+          fi
+          gh issue comment "$ISSUE_NUMBER" --body-file issue-comment.md
