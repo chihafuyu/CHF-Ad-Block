@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# test_inactivity.py output (generated, never commit logs)
+test_inactivity_log.txt
+validated_domains.txt
+combined_log.txt
+dead_domains.txt
+*.log

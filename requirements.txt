@@ -1,0 +1,5 @@
+# No dependencies are required: test_inactivity.py and
+# tools/validate_blocklist.py use only the Python standard library.
+#
+# Optional, only for WHOIS lookups in test_inactivity.py:
+# python-whois>=0.9.6

@@ -1,0 +1,12 @@
+# Candidate domains to test, one per line (ads, tracking, telemetry, ...).
+# Blank lines and lines starting with # are ignored.
+#
+# Workflow:
+#   1. Fill this file with candidate domains (uncomment/add below).
+#   2. python test_inactivity.py --no-whois --validated-output validated_domains.txt
+#      -> only domains that resolve in DNS are written to validated_domains.txt
+#   3. python tools/add_domain.py --file validated_domains.txt
+#
+# Example:
+# ads.example.com
+# tracker.example.net
