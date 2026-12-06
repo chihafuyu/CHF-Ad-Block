@@ -8,10 +8,10 @@
 ! Issues: https://github.com/chihafuyu/CHF-Ad-Block/issues
 ! Disclaimer: https://github.com/chihafuyu/CHF-Ad-Block/blob/main/README.md#disclaimer
 ! Expires: 4 days
-! Last modified: 06 Dec 2026 11:49 UTC
-! Version: 2026.1206.1149.49
+! Last modified: 06 Dec 2026 13:56 UTC
+! Version: 2026.1206.1356.31
 ! Syntax: AdBlock
-! Number of entries: 1376
+! Number of entries: 1398
 !
 
 ||00347.apps.outfit7.com^
@@ -92,6 +92,8 @@
 ||adx-dra.op.dbankcloud.com^
 ||adx-dra.op.hicloud.com^
 ||adx-id.ads.heytapmobile.com^
+||adx-op-sg.heytapmobile.com^
+||adxh3-op-sg.heytapmobile.com^
 ||aerserv.com^
 ||afe79c04fd8464db69f453355c110684-6aa967fe209738b1.elb.us-east-1.amazonaws.com^
 ||agafurretor.com^
@@ -136,6 +138,7 @@
 ||api-id.store.heytapmobi.com^
 ||api-id.theme.heytapmobile.com^
 ||api-push.in.meizu.com^
+||api-quic-id.heytapmobile.com^
 ||api-rec.stellar.intl.miui.com^
 ||api-spe-a.isnssdk.com^
 ||api-spe-a.sgsnssdk.com^
@@ -146,6 +149,7 @@
 ||api-spe.isnssdk.com^
 ||api-spe.sgsnssdk.com^
 ||api-test-pcs.snssdk.com^
+||api-verification.tiktokshop.com^
 ||api.accelerator.intl.miui.com^
 ||api.activity.browser.intl.miui.com^
 ||api.ad.intl.xiaomi.com^
@@ -232,6 +236,7 @@
 ||ascribe.rqmob.com^
 ||asia-abroad.com^
 ||assets.applovin.com^
+||assistant-games-sg.heytapmobile.com^
 ||astat.bugly.cros.wr.pvp.net^
 ||astat.bugly.qcloud.com^
 ||at-af.outfit7.com^
@@ -270,6 +275,7 @@
 ||blog.tapdaq.com^
 ||bootstrap.api.drift.com^
 ||bp.adkmob.com^
+||browser-api-id.heytapmobile.com^
 ||browser.cmcm.com^
 ||browser.events.data.msn.com^
 ||brs.api.intl.miui.com^
@@ -335,9 +341,11 @@
 ||cloud-collector.eu.newrelic.com^
 ||cloud-collector.newrelic.com^
 ||cloudconf-app-id.heytapmobile.com^
+||cloudconfig-app-gl.heytapmobile.com^
 ||cloudcuber.com^
 ||cloudi-sg.browser.heytapmobile.com^
 ||cloudimagesa.com^
+||cloudkit-api-gl.heytapmobile.com^
 ||cloudservice14.kingsoft-office-service.com^
 ||club.cmcm.com^
 ||cmcm.com^
@@ -417,6 +425,7 @@
 ||data.sec.miui.com^
 ||datacollector-dra.dt.hicloud.com^
 ||datacollector-dre.dt.hicloud.com^
+||datasec-kmsex-sg.heytapmobi.com^
 ||dc-dragate-sg.heytapmobile.com^
 ||dcintl.push.heytapmobile.com^
 ||dcintl1.push.heytapmobile.com^
@@ -515,6 +524,7 @@
 ||feedback.xmpush.xiaomi.com^
 ||feednews.com^
 ||fgeh.overseavideo.sched.apdcdn.com^
+||firebase-settings.crashlytics.com^
 ||firebaselogging-pa.googleapis.com^
 ||firstpage.kingsoft-office-service.com^
 ||flash.sec.intl.miui.com^
@@ -712,6 +722,7 @@
 ||j.6sc.co^
 ||j2.6sc.co.edgekey.net^
 ||jira.cmcm.com^
+||jits-api-sg.heytapmobile.com^
 ||jpush.cn^
 ||jpush.io^
 ||js-agent.newrelic.com^
@@ -807,7 +818,10 @@
 ||mcc.intl.inf.miui.com^
 ||mcc.russia.inf.miui.com^
 ||mcgw.alipay.com^
+||mdp-appconf-id.heytapdl.com^
 ||mdp-appconf-sg.heytapdl.com^
+||mdp-upgrade-gl.heytapmobile.com^
+||mdp-upgrade-sg.heytapmobile.com^
 ||mdp-usertrace-sg.heytapmobile.com^
 ||media.adaware.com^
 ||media.cmcm.com^
@@ -827,7 +841,9 @@
 ||metrics6.dt.hicloud.com^
 ||midas-tracker.hellay.net^
 ||mimc.chat.xiaomi.net^
+||mini-play-global-img.heytapimage.com^
 ||minigame-theme.aaxxgames.com^
+||miniplay-openapi-gl.heytapmobile.com^
 ||mintegral.net^
 ||mitv.tracking.india.miui.com^
 ||mitv.tracking.intl.miui.com^
@@ -1033,6 +1049,7 @@
 ||resolver.mi.xiaomi.com^
 ||resolver.msg.global.xiaomi.net^
 ||resolver.msg.xiaomi.net^
+||rest-sg-feedback.heytapmobile.com^
 ||rest.dynamicyield.com^
 ||rewards.brave.com^
 ||rocket.snssdk.com^
@@ -1165,6 +1182,7 @@
 ||statsfe2.ws.microsoft.com^
 ||status.tapdaq.com^
 ||stg-data-id.ads.heytapmobile.com^
+||store-cfg-id.heytapmobile.com^
 ||store2.live.ksmobile.net^
 ||storecatalogrevocation.storequality.microsoft.com^
 ||storeconfig.mistat.intl.xiaomi.com^
@@ -1254,6 +1272,7 @@
 ||ufpcdn.com^
 ||ulog.kwai-pro.com^
 ||ulog.kwaipros.com^
+||ums-telemetry-sgp.heytapmobi.com^
 ||umwatson.events.data.microsoft.com^
 ||unityads.unity3d.com^
 ||unityads.unitychina.cn^
@@ -1302,6 +1321,7 @@
 ||vdo.pokkt.com^
 ||verca.xpa.assistant.miui.com^
 ||vid.applovin.com^
+||video-api-id.heytapmobile.com^
 ||video.browser.miui.com^
 ||video.cmcm.com^
 ||video.kts.g.mi.com^
@@ -1330,7 +1350,9 @@
 ||watson.ppe.telemetry.microsoft.com^
 ||watson.telemetry.microsoft.com^
 ||wd.adcolony.com^
+||weather-server.allawnos.com^
 ||weather2db.cmcm.com^
+||weatherfs.oppomobile.com^
 ||web-analytics-sg.huami.com^
 ||web.umeng.com^
 ||webapp.browser.intl.miui.com^
