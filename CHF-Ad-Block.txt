@@ -8,10 +8,10 @@
 ! Issues: https://github.com/chihafuyu/CHF-Ad-Block/issues
 ! Disclaimer: https://github.com/chihafuyu/CHF-Ad-Block/blob/main/README.md#disclaimer
 ! Expires: 4 days
-! Last modified: 07 Dec 2026 22:42 UTC
-! Version: 2026.1207.2242.38
+! Last modified: 07 Dec 2026 23:18 UTC
+! Version: 2026.1207.2318.14
 ! Syntax: AdBlock
-! Number of entries: 1450
+! Number of entries: 1452
 !
 
 ||00347.apps.outfit7.com^
@@ -1225,6 +1225,7 @@
 ||status.tapdaq.com^
 ||stg-data-id.ads.heytapmobile.com^
 ||store-cfg-id.heytapmobile.com^
+||store-open-gl.heytapmobile.com^
 ||store-quic-id.heytapmobile.com^
 ||store2.live.ksmobile.net^
 ||storecatalogrevocation.storequality.microsoft.com^
@@ -1393,6 +1394,7 @@
 ||vpnc.cmcm.com^
 ||vs.wshareit.com^
 ||vs.wshareit.com.b.galileo.jcloud-cdn.com^
+||vulcan3.branch.io^
 ||vulcan5.branch.io^
 ||vungle.com^
 ||wallpaperup.cmcm.com^
