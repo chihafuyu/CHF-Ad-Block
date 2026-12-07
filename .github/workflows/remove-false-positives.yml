@@ -93,6 +93,7 @@ jobs:
           if [ -n "$EXISTING_URL" ]; then
             PR_URL="$EXISTING_URL"
             echo "Reusing existing pull request: $PR_URL"
+            gh pr comment "$PR_URL" --body-file report.md
           else
             PR_URL=$(gh pr create --base main --head "$BRANCH" --title "Remove false-positive domains from issue #${ISSUE_NUMBER}" --body-file report.md)
           fi
