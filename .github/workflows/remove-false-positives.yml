@@ -28,6 +28,22 @@ jobs:
         with:
           python-version: "3.15"
 
+      - name: Determine rolling branch
+        id: branch
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          BRANCH="remove-false-positives/issue-${ISSUE_NUMBER}"
+          echo "name=$BRANCH" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$BRANCH"
+            git checkout -B "$BRANCH" FETCH_HEAD
+            echo "Using existing branch $BRANCH"
+          else
+            echo "No existing branch $BRANCH; starting from the default branch"
+          fi
+
       - name: Extract candidates
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
@@ -48,21 +64,19 @@ jobs:
       - name: Commit to a branch
         id: commit
         env:
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-          RUN_ID: ${{ github.run_id }}
+          BRANCH: ${{ steps.branch.outputs.name }}
         run: |
           set -euo pipefail
           if git diff --quiet -- CHF-Ad-Block.txt; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          BRANCH="remove-false-positives/issue-${ISSUE_NUMBER}-run-${RUN_ID}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BRANCH"
+          git checkout -B "$BRANCH"
           git add CHF-Ad-Block.txt
           git commit -m "Remove false-positive domains via GitHub Actions"
-          git push origin "$BRANCH"
+          git push --force-with-lease origin "$BRANCH"
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
 
@@ -75,7 +89,13 @@ jobs:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
           set -euo pipefail
-          PR_URL=$(gh pr create --base main --head "$BRANCH" --title "Remove false-positive domains from issue #${ISSUE_NUMBER}" --body-file report.md)
+          EXISTING_URL=$(gh pr view "$BRANCH" --json url --jq '.url' 2>/dev/null || true)
+          if [ -n "$EXISTING_URL" ]; then
+            PR_URL="$EXISTING_URL"
+            echo "Reusing existing pull request: $PR_URL"
+          else
+            PR_URL=$(gh pr create --base main --head "$BRANCH" --title "Remove false-positive domains from issue #${ISSUE_NUMBER}" --body-file report.md)
+          fi
           echo "url=$PR_URL" >> "$GITHUB_OUTPUT"
           echo "$PR_URL"
 
