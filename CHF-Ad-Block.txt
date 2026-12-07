@@ -8,10 +8,10 @@
 ! Issues: https://github.com/chihafuyu/CHF-Ad-Block/issues
 ! Disclaimer: https://github.com/chihafuyu/CHF-Ad-Block/blob/main/README.md#disclaimer
 ! Expires: 4 days
-! Last modified: 07 Dec 2026 09:21 UTC
-! Version: 2026.1207.0921.21
+! Last modified: 07 Dec 2026 09:57 UTC
+! Version: 2026.1207.0957.07
 ! Syntax: AdBlock
-! Number of entries: 1439
+! Number of entries: 1440
 !
 
 ||00347.apps.outfit7.com^
@@ -89,6 +89,7 @@
 ||adv.sec.miui.com^
 ||advertiser.cheetahgo.cmcm.com^
 ||advertising.yahoo.com^
+||advlion.com^
 ||adx-dra-op-hicloud-com-dra.appacc.dbankedge.net^
 ||adx-dra.op.dbankcloud.com^
 ||adx-dra.op.hicloud.com^
