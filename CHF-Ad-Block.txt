@@ -8,10 +8,10 @@
 ! Issues: https://github.com/chihafuyu/CHF-Ad-Block/issues
 ! Disclaimer: https://github.com/chihafuyu/CHF-Ad-Block/blob/main/README.md#disclaimer
 ! Expires: 4 days
-! Last modified: 07 Dec 2026 10:39 UTC
-! Version: 2026.1207.1039.49
+! Last modified: 07 Dec 2026 22:42 UTC
+! Version: 2026.1207.2242.38
 ! Syntax: AdBlock
-! Number of entries: 1442
+! Number of entries: 1450
 !
 
 ||00347.apps.outfit7.com^
@@ -172,6 +172,7 @@
 ||api.d.xiaomi.com^
 ||api.dramaverses.com^
 ||api.fortumo.com^
+||api.g.micloud.xiaomi.net^
 ||api.gallery.intl.miui.com^
 ||api.game-sdk.com^
 ||api.game.intl.miui.com^
@@ -247,6 +248,7 @@
 ||athena.cmcm.com^
 ||atlas-emui-drcn.hicloud.com^
 ||audid-api-sg.taobao.com^
+||auth-engine.sec.intl.miui.com^
 ||avatars.mds.yandex.net^
 ||aweme.snssdk.com^
 ||aws-logsdk.snackvideo.com^
@@ -717,6 +719,8 @@
 ||insights-collector.newrelic.com^
 ||insights-embed.newrelic.com^
 ||internetdownloadmanager.com^
+||intl-api-bak.ot.miui.com^
+||intl-config-bak.ot.miui.com^
 ||intl.up.w.xk.miui.com^
 ||intl.yukbacaberita.com^
 ||intlsucus.ucweb.com^
@@ -1056,6 +1060,7 @@
 ||rad.live.com^
 ||rayjump.com^
 ||rc.cmcm.com^
+||rcpc-sdk-access.m.qq.com^
 ||reader.browser.miui.com^
 ||realtime-jawa.qiscus.com^
 ||realtime.icecyber.org^
@@ -1151,6 +1156,7 @@
 ||sg.napi.ucweb.com^
 ||sg.tdatamaster.com^
 ||sgfp.tongdun.net^
+||sgp-l7-apm.slb.xiaomi.com^
 ||sgp-log.nhaccuatui.com^
 ||sgp-mobile-sec-heytapmobi-pubgw-1205822126.ap-southeast-1.elb.amazonaws.com^
 ||sgp-opush-heytapmobile-nlb2-bc73173f05f5fee9.elb.ap-southeast-1.amazonaws.com^
@@ -1373,6 +1379,7 @@
 ||videoapi.smartadserver.com^
 ||videoclipf.apps.coloros.com^
 ||videosnap.like.video^
+||virus-engine.sec.intl.miui.com^
 ||vjs.zencdn.net^
 ||vod-license-m.bytepluscdn.com^
 ||vod-settings.byteplusvod.com^
@@ -1396,6 +1403,7 @@
 ||wd.adcolony.com^
 ||weather-server.allawnos.com^
 ||weather2db.cmcm.com^
+||weatherapi.intl.xiaomi.com^
 ||weatherfs.oppomobile.com^
 ||web-analytics-sg.huami.com^
 ||web.umeng.com^
