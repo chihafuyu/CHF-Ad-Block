@@ -8,10 +8,10 @@
 ! Issues: https://github.com/chihafuyu/CHF-Ad-Block/issues
 ! Disclaimer: https://github.com/chihafuyu/CHF-Ad-Block/blob/main/README.md#disclaimer
 ! Expires: 4 days
-! Last modified: 07 Dec 2026 09:24 UTC
-! Version: 2026.1207.0924.30
+! Last modified: 07 Dec 2026 09:21 UTC
+! Version: 2026.1207.0921.21
 ! Syntax: AdBlock
-! Number of entries: 1425
+! Number of entries: 1439
 !
 
 ||00347.apps.outfit7.com^
@@ -80,6 +80,7 @@
 ||ads.twitter.com^
 ||ads1.msads.net^
 ||adsdk.cmcm.com^
+||adsfs-id.heytapimg.com^
 ||adsmgmt.visionplus.id^
 ||adtiming.com^
 ||adv-sg.adweave.cc^
@@ -130,6 +131,7 @@
 ||ap.lijit.com^
 ||ap.livemediav.com^
 ||api-a.op-mobile.opera.com^
+||api-ad-adapter.wps.com^
 ||api-apac.bidmachine.io^
 ||api-bing-com.e-0001.e-msedge.net^
 ||api-gl.cdo.heytapmobi.com^
@@ -283,6 +285,7 @@
 ||browser.events.data.msn.com^
 ||brs.api.intl.miui.com^
 ||bsf.sc.heytapmobile.com^
+||bsp-di-sg.heytapmobile.com^
 ||bstream.hzmklvdieo.com^
 ||btinstall-artifacts.bittorrent.com^
 ||btrace.qq.com^
@@ -305,6 +308,7 @@
 ||c.yukbacaberita.com^
 ||c2.6sc.co.edgekey.net^
 ||c3.ingress.cc.d.xiaomi.net^
+||calculator-api-sg.allawnos.com^
 ||casalemedia.com^
 ||cc.ad.intl.xiaomi.com^
 ||cc.sys.miui.com^
@@ -550,6 +554,7 @@
 ||fsteam.cmcm.com^
 ||g-logsdk.snackvideo.com^
 ||g-logsdk.uvfuns.com^
+||g-search-quic-id.heytapmobile.com^
 ||g-sgp-cdn.snackvideo.in^
 ||g-sgp-pic.snackvideo.in^
 ||g-ulog.uvfuns.com^
@@ -608,6 +613,7 @@
 ||h5.wshareit.com^
 ||h5game.cmcm.com^
 ||h5game.ksmobile.com^
+||h5globalnew.com^
 ||hackrss.ksmobile.net^
 ||hago-theme.aaxxgames.com^
 ||hajarloya.000webhostapp.com^
@@ -930,8 +936,10 @@
 ||obus-conf-sg.heytapmobile.com^
 ||obus-dc121100-sg.heytapmobile.com^
 ||obus-dctech-sg.heytapmobile.com^
+||obus-jssdk-sg.heytapmobile.com^
 ||obus-sg.dc.heytapmobile.com^
 ||oca.telemetry.microsoft.com^
+||ocs-ap-sg.heytapcs2.com^
 ||ocsp.entrust.net^
 ||ocsp.pki.goog^
 ||ocsp.sectigo.com^
@@ -991,6 +999,7 @@
 ||pn-tracking-bak.onetrack.mi.com^
 ||pns-sdk.opera-api.com^
 ||pokkt.com^
+||popodrama-file-id.heytapdl.com^
 ||port.sec.intl.miui.com^
 ||port.sec.miui.com^
 ||poseidon.cmcm.com^
@@ -1063,6 +1072,7 @@
 ||report.jpush.cn^
 ||report.yukbacaberita.com^
 ||reports.wes.df.telemetry.microsoft.com^
+||reportyunti.singaporepaya.com^
 ||res.youpin.mi-img.com^
 ||resolver.mi.xiaomi.com^
 ||resolver.msg.global.xiaomi.net^
@@ -1134,6 +1144,7 @@
 ||sg-o-cms-ps.allsaints.tv^
 ||sg-o-h5.allsaints.tv^
 ||sg-td-menta-01-callback.advlion.com^
+||sg-td-v3-01-callback.advlion.com^
 ||sg.global.market.xiaomi.com^
 ||sg.napi.ucweb.com^
 ||sg.tdatamaster.com^
@@ -1248,6 +1259,7 @@
 ||thumbnails.opera.com^
 ||thumbnails2.opera.com^
 ||titgames.com^
+||tk2.advlion.com^
 ||tlauncher-api.tclclouds.com^
 ||tonec.com^
 ||toolgroup.shalltry.com^
@@ -1282,6 +1294,7 @@
 ||u888.v.bsclink.cn^
 ||ubdc2016.umeng.com^
 ||ubdc2017.umeng.com^
+||ubta.tracking.shopee.co.id^
 ||uc-client-sg.heytapmobile.com^
 ||uc-track-gl.heytapmobi.com^
 ||uc.cmcm.com^
@@ -1297,6 +1310,7 @@
 ||ufpcdn.com^
 ||ulog.kwai-pro.com^
 ||ulog.kwaipros.com^
+||ums-rum-global.heytapimage.com^
 ||ums-telemetry-sgp.heytapmobi.com^
 ||umwatson.events.data.microsoft.com^
 ||unityads.unity3d.com^
@@ -1346,6 +1360,7 @@
 ||vast.kidoz.net^
 ||vdo.pokkt.com^
 ||verca.xpa.assistant.miui.com^
+||vibeacon.onezapp.com^
 ||vid.applovin.com^
 ||video-api-id.heytapmobile.com^
 ||video.browser.miui.com^
