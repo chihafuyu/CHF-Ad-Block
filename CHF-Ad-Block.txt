@@ -8,10 +8,10 @@
 ! Issues: https://github.com/chihafuyu/CHF-Ad-Block/issues
 ! Disclaimer: https://github.com/chihafuyu/CHF-Ad-Block/blob/main/README.md#disclaimer
 ! Expires: 4 days
-! Last modified: 07 Dec 2026 23:18 UTC
-! Version: 2026.1207.2318.14
+! Last modified: 08 Dec 2026 12:09 UTC
+! Version: 2026.1208.1209.49
 ! Syntax: AdBlock
-! Number of entries: 1452
+! Number of entries: 1458
 !
 
 ||00347.apps.outfit7.com^
@@ -37,6 +37,7 @@
 ||abccmproxy.cmcm.com^
 ||abroad-ad.kingsoft-office-service.com^
 ||abroad.api.comm.intl.miui.com^
+||abtest-va-sg.data.mioffice.cn^
 ||achcdn.com^
 ||acs-m.lazada.sg^
 ||act.browser.intl.miui.com^
@@ -249,7 +250,10 @@
 ||atlas-emui-drcn.hicloud.com^
 ||audid-api-sg.taobao.com^
 ||auth-engine.sec.intl.miui.com^
+||authbe.sec.intl.miui.com^
 ||avatars.mds.yandex.net^
+||avow-appsflyer-imp-auth.avowbln.workers.dev^
+||avowtech.mobileadstrk.com^
 ||aweme.snssdk.com^
 ||aws-logsdk.snackvideo.com^
 ||aws-logsdk.uvfuns.com^
@@ -318,6 +322,7 @@
 ||ccc.sys.miui.com^
 ||cdn-af.op-mobile.opera.com^
 ||cdn-bdl.cm.ksmobile.com^
+||cdn-exp-sg-recommend.pt.xiaomi.com^
 ||cdn-production-thumbor-vidio.akamaized.net^
 ||cdn.appnext.com^
 ||cdn.bizible.com^
@@ -886,6 +891,7 @@
 ||mobile-collector.newrelic.com^
 ||mobile.umeng.com^
 ||mobile.useinsider.com^
+||mobileadstrk.com^
 ||mocky.bidmachine.io^
 ||modern.watson.data.microsoft.com.akadns.net^
 ||moengage.com^
