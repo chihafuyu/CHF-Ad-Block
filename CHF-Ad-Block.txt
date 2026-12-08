@@ -8,10 +8,10 @@
 ! Issues: https://github.com/chihafuyu/CHF-Ad-Block/issues
 ! Disclaimer: https://github.com/chihafuyu/CHF-Ad-Block/blob/main/README.md#disclaimer
 ! Expires: 4 days
-! Last modified: 07 Dec 2026 09:21 UTC
-! Version: 2026.1207.0921.21
+! Last modified: 08 Dec 2026 12:09 UTC
+! Version: 2026.1208.1209.49
 ! Syntax: AdBlock
-! Number of entries: 1439
+! Number of entries: 1458
 !
 
 ||00347.apps.outfit7.com^
@@ -37,6 +37,7 @@
 ||abccmproxy.cmcm.com^
 ||abroad-ad.kingsoft-office-service.com^
 ||abroad.api.comm.intl.miui.com^
+||abtest-va-sg.data.mioffice.cn^
 ||achcdn.com^
 ||acs-m.lazada.sg^
 ||act.browser.intl.miui.com^
@@ -89,6 +90,7 @@
 ||adv.sec.miui.com^
 ||advertiser.cheetahgo.cmcm.com^
 ||advertising.yahoo.com^
+||advlion.com^
 ||adx-dra-op-hicloud-com-dra.appacc.dbankedge.net^
 ||adx-dra.op.dbankcloud.com^
 ||adx-dra.op.hicloud.com^
@@ -171,6 +173,7 @@
 ||api.d.xiaomi.com^
 ||api.dramaverses.com^
 ||api.fortumo.com^
+||api.g.micloud.xiaomi.net^
 ||api.gallery.intl.miui.com^
 ||api.game-sdk.com^
 ||api.game.intl.miui.com^
@@ -246,7 +249,11 @@
 ||athena.cmcm.com^
 ||atlas-emui-drcn.hicloud.com^
 ||audid-api-sg.taobao.com^
+||auth-engine.sec.intl.miui.com^
+||authbe.sec.intl.miui.com^
 ||avatars.mds.yandex.net^
+||avow-appsflyer-imp-auth.avowbln.workers.dev^
+||avowtech.mobileadstrk.com^
 ||aweme.snssdk.com^
 ||aws-logsdk.snackvideo.com^
 ||aws-logsdk.uvfuns.com^
@@ -315,6 +322,7 @@
 ||ccc.sys.miui.com^
 ||cdn-af.op-mobile.opera.com^
 ||cdn-bdl.cm.ksmobile.com^
+||cdn-exp-sg-recommend.pt.xiaomi.com^
 ||cdn-production-thumbor-vidio.akamaized.net^
 ||cdn.appnext.com^
 ||cdn.bizible.com^
@@ -436,6 +444,7 @@
 ||dc-dragate-sg.heytapmobile.com^
 ||dcc-awareness-sg.heytapmobile.com^
 ||dcc-fe-sg.heytapmobile.com^
+||dcc-tunnel-sg.heytapmobile.com^
 ||dcintl.push.heytapmobile.com^
 ||dcintl1.push.heytapmobile.com^
 ||default.tracking.miui.com^
@@ -715,6 +724,8 @@
 ||insights-collector.newrelic.com^
 ||insights-embed.newrelic.com^
 ||internetdownloadmanager.com^
+||intl-api-bak.ot.miui.com^
+||intl-config-bak.ot.miui.com^
 ||intl.up.w.xk.miui.com^
 ||intl.yukbacaberita.com^
 ||intlsucus.ucweb.com^
@@ -880,6 +891,7 @@
 ||mobile-collector.newrelic.com^
 ||mobile.umeng.com^
 ||mobile.useinsider.com^
+||mobileadstrk.com^
 ||mocky.bidmachine.io^
 ||modern.watson.data.microsoft.com.akadns.net^
 ||moengage.com^
@@ -976,6 +988,7 @@
 ||p3a.brave.com^
 ||pagead2.googlesyndication.com^
 ||passport.umeng.com^
+||path3.xtracloud.net^
 ||paypal.112.2o7.net^
 ||pc-octopus-edge-ibmwdc04.ksmobile.net^
 ||pdn.applovin.com^
@@ -1053,6 +1066,7 @@
 ||rad.live.com^
 ||rayjump.com^
 ||rc.cmcm.com^
+||rcpc-sdk-access.m.qq.com^
 ||reader.browser.miui.com^
 ||realtime-jawa.qiscus.com^
 ||realtime.icecyber.org^
@@ -1148,6 +1162,7 @@
 ||sg.napi.ucweb.com^
 ||sg.tdatamaster.com^
 ||sgfp.tongdun.net^
+||sgp-l7-apm.slb.xiaomi.com^
 ||sgp-log.nhaccuatui.com^
 ||sgp-mobile-sec-heytapmobi-pubgw-1205822126.ap-southeast-1.elb.amazonaws.com^
 ||sgp-opush-heytapmobile-nlb2-bc73173f05f5fee9.elb.ap-southeast-1.amazonaws.com^
@@ -1216,6 +1231,7 @@
 ||status.tapdaq.com^
 ||stg-data-id.ads.heytapmobile.com^
 ||store-cfg-id.heytapmobile.com^
+||store-open-gl.heytapmobile.com^
 ||store-quic-id.heytapmobile.com^
 ||store2.live.ksmobile.net^
 ||storecatalogrevocation.storequality.microsoft.com^
@@ -1370,6 +1386,7 @@
 ||videoapi.smartadserver.com^
 ||videoclipf.apps.coloros.com^
 ||videosnap.like.video^
+||virus-engine.sec.intl.miui.com^
 ||vjs.zencdn.net^
 ||vod-license-m.bytepluscdn.com^
 ||vod-settings.byteplusvod.com^
@@ -1383,6 +1400,7 @@
 ||vpnc.cmcm.com^
 ||vs.wshareit.com^
 ||vs.wshareit.com.b.galileo.jcloud-cdn.com^
+||vulcan3.branch.io^
 ||vulcan5.branch.io^
 ||vungle.com^
 ||wallpaperup.cmcm.com^
@@ -1393,6 +1411,7 @@
 ||wd.adcolony.com^
 ||weather-server.allawnos.com^
 ||weather2db.cmcm.com^
+||weatherapi.intl.xiaomi.com^
 ||weatherfs.oppomobile.com^
 ||web-analytics-sg.huami.com^
 ||web.umeng.com^
