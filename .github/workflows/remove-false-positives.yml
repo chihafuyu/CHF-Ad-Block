@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -31,17 +33,30 @@ jobs:
       - name: Determine rolling branch
         id: branch
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
           set -euo pipefail
+          cp -r tools "$RUNNER_TEMP/tools"
+          echo "TOOLS_DIR=$RUNNER_TEMP/tools" >> "$GITHUB_ENV"
           BRANCH="remove-false-positives/issue-${ISSUE_NUMBER}"
           echo "name=$BRANCH" >> "$GITHUB_OUTPUT"
+          EXISTING_URL=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url' 2>/dev/null || true)
+          echo "existing_url=$EXISTING_URL" >> "$GITHUB_OUTPUT"
           if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
             git fetch origin "$BRANCH"
-            git checkout -B "$BRANCH" FETCH_HEAD
-            echo "Using existing branch $BRANCH"
+          fi
+          if [ -n "$EXISTING_URL" ] && git show-ref --verify --quiet "refs/remotes/origin/$BRANCH"; then
+            git checkout -B "$BRANCH" "refs/remotes/origin/$BRANCH"
+            echo "Reusing open pull request $EXISTING_URL on branch $BRANCH"
+            if ! git merge-base --is-ancestor origin/main HEAD; then
+              git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" merge --no-edit origin/main || {
+                echo "Warning: could not auto-merge origin/main into $BRANCH; continuing with existing branch state"
+                git merge --abort || true
+              }
+            fi
           else
-            echo "No existing branch $BRANCH; starting from the default branch"
+            echo "No open pull request for $BRANCH; starting from the default branch"
           fi
 
       - name: Extract candidates
@@ -54,12 +69,12 @@ jobs:
       - name: Remove listed domains
         run: |
           set -euo pipefail
-          python tools/remove_domains.py --input queue.txt --report report.json --report-md report.md
+          python "$TOOLS_DIR/remove_domains.py" --input queue.txt --blocklist CHF-Ad-Block.txt --report report.json --report-md report.md
 
       - name: Validate blocklist
         run: |
           set -euo pipefail
-          python tools/validate_blocklist.py
+          python "$TOOLS_DIR/validate_blocklist.py" CHF-Ad-Block.txt
 
       - name: Commit to a branch
         id: commit
@@ -80,25 +95,41 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
 
-      - name: Create pull request
+      - name: Create or update pull request
         id: pr
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.changed == 'true' || steps.branch.outputs.existing_url != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BRANCH: ${{ steps.commit.outputs.branch }}
+          BRANCH: ${{ steps.branch.outputs.name }}
+          EXISTING_URL: ${{ steps.branch.outputs.existing_url }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
           set -euo pipefail
-          EXISTING_URL=$(gh pr view "$BRANCH" --json url --jq '.url' 2>/dev/null || true)
+          BASE_SHA=$(git merge-base origin/main HEAD)
+          git show "${BASE_SHA}:CHF-Ad-Block.txt" > base-blocklist.txt
+          python "$TOOLS_DIR/pr_summary.py" \
+            --base base-blocklist.txt \
+            --head CHF-Ad-Block.txt \
+            --latest-report report.md \
+            --output pr-body.md
           if [ -n "$EXISTING_URL" ]; then
             PR_URL="$EXISTING_URL"
-            echo "Reusing existing pull request: $PR_URL"
+            echo "Updating existing pull request: $PR_URL"
+            gh pr edit "$PR_URL" --body-file pr-body.md
             gh pr comment "$PR_URL" --body-file report.md
           else
-            PR_URL=$(gh pr create --base main --head "$BRANCH" --title "Remove false-positive domains from issue #${ISSUE_NUMBER}" --body-file report.md)
+            PR_URL=$(gh pr create --base main --head "$BRANCH" --title "Remove false-positive domains from issue #${ISSUE_NUMBER}" --body-file pr-body.md)
           fi
           echo "url=$PR_URL" >> "$GITHUB_OUTPUT"
           echo "$PR_URL"
+
+      - name: Write job summary
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ -f report.md ]; then
+            cat report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Comment result on issue
         env:
