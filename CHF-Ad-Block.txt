@@ -8,10 +8,10 @@
 ! Issues: https://github.com/chihafuyu/CHF-Ad-Block/issues
 ! Disclaimer: https://github.com/chihafuyu/CHF-Ad-Block/blob/main/README.md#disclaimer
 ! Expires: 4 days
-! Last modified: 08 Dec 2026 12:09 UTC
-! Version: 2026.1208.1209.49
+! Last modified: 08 Dec 2026 15:17 UTC
+! Version: 2026.1208.1517.44
 ! Syntax: AdBlock
-! Number of entries: 1458
+! Number of entries: 1456
 !
 
 ||00347.apps.outfit7.com^
@@ -1158,11 +1158,9 @@
 ||sg-o-h5.allsaints.tv^
 ||sg-td-menta-01-callback.advlion.com^
 ||sg-td-v3-01-callback.advlion.com^
-||sg.global.market.xiaomi.com^
 ||sg.napi.ucweb.com^
 ||sg.tdatamaster.com^
 ||sgfp.tongdun.net^
-||sgp-l7-apm.slb.xiaomi.com^
 ||sgp-log.nhaccuatui.com^
 ||sgp-mobile-sec-heytapmobi-pubgw-1205822126.ap-southeast-1.elb.amazonaws.com^
 ||sgp-opush-heytapmobile-nlb2-bc73173f05f5fee9.elb.ap-southeast-1.amazonaws.com^
