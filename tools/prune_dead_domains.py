@@ -15,13 +15,9 @@ Dry-run by default — nothing is written unless ``--apply`` is given:
 After applying, verify with ``python tools/validate_blocklist.py``.
 """
 
-# Standalone script: the small duplicated file-reading helper shared with
-# add_domain.py is intentional, so each tool runs on its own.
-# pylint: disable=duplicate-code
 from __future__ import annotations
 
 import argparse
-import re
 import socket
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -30,11 +26,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 # pylint: disable-next=wrong-import-position
-from validate_blocklist import refresh_header  # noqa: E402
+from validate_blocklist import (
+    RULE_RE,
+    read_lines,
+    refresh_header,
+    write_blocklist_lines,
+    write_text_atomic,
+)  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BLOCKLIST = REPO_ROOT / "CHF-Ad-Block.txt"
-RULE_RE = re.compile(r"^\|\|([a-z0-9._\-]+)\^$")
 # Resolution errors that mean "this name does not exist" (permanent), as
 # opposed to transient failures where the domain must be kept. Values cover
 # POSIX EAI_* codes and their Windows WSA equivalents (11001/11004).
@@ -70,7 +71,13 @@ def check_domains(domains: list[str], workers: int) -> dict[str, bool | None]:
 
 
 def prune_lines(lines: list[str], dead: set[str], now: datetime | None = None) -> list[str]:
-    """Drop rules for *dead* domains and refresh the header fields."""
+    """Drop rules for *dead* domains and refresh the header fields.
+
+    With an empty *dead* set this is a no-op copy: the header timestamps
+    are left alone, so merely calling it never mutates the result.
+    """
+    if not dead:
+        return list(lines)
     kept: list[str] = []
     for line in lines:
         match = RULE_RE.match(line.strip())
@@ -91,15 +98,6 @@ def _extract_domains(lines: list[str]) -> list[str]:
     return domains
 
 
-def _read_lines(path: Path) -> list[str] | None:
-    """Read file lines, or None (error already printed) on failure."""
-    try:
-        return path.read_text(encoding="utf-8").splitlines()
-    except (OSError, UnicodeDecodeError) as exc:
-        print(f"error: cannot read {path}: {exc}", file=sys.stderr)
-        return None
-
-
 def _workers_value(value: str) -> int:
     """argparse type for a bounded positive worker count."""
     try:
@@ -114,7 +112,7 @@ def _workers_value(value: str) -> int:
 def _write_report(path: Path, dead: list[str]) -> bool:
     """Write dead domains to *path*, one per line. False on I/O error."""
     try:
-        path.write_text("".join(d + "\n" for d in dead), encoding="utf-8", newline="\n")
+        write_text_atomic(path, "".join(d + "\n" for d in dead))
     except OSError as exc:
         print(f"error: cannot write {path}: {exc}", file=sys.stderr)
         return False
@@ -141,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    lines = _read_lines(args.blocklist)
+    lines = read_lines(args.blocklist)
     if lines is None:
         return 2
     domains = _extract_domains(lines)
@@ -168,7 +166,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     new_lines = prune_lines(lines, set(dead))
-    args.blocklist.write_text("\n".join(new_lines) + "\n", encoding="utf-8", newline="\n")
+    if not write_blocklist_lines(args.blocklist, new_lines):
+        return 2
     print(f"Removed {len(dead)} dead domain(s) from {args.blocklist}.")
     print("Verify with: python tools/validate_blocklist.py")
     return 0

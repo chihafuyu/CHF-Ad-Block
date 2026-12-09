@@ -40,10 +40,17 @@ WHOIS_SKIPPED = (
     "see requirements.txt, or pass --no-whois)"
 )
 DNS_FAILURE_PREFIX = "Domain does not resolve"
+# Mirrors tools/validate_blocklist.DOMAIN_RE and is_valid_domain so this
+# script stays runnable on its own; parity is covered by tests.
 _DOMAIN_RE = re.compile(
-    r"^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?\.)+"
-    r"[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?$"
+    r"^(?=.{1,253}$)(?:[a-z0-9_](?:[a-z0-9_\-]{0,61}[a-z0-9_])?\.)+"
+    r"[a-z0-9_](?:[a-z0-9_\-]{0,61}[a-z0-9_])?$"
 )
+
+
+def _is_valid_domain(domain: str) -> bool:
+    """Return True for a plain lowercase hostname (IP literals rejected)."""
+    return bool(_DOMAIN_RE.match(domain)) and not domain.rsplit(".", 1)[1].isdigit()
 
 
 @dataclass(frozen=True)
@@ -70,7 +77,7 @@ def load_domains(path: Path) -> list[str]:
         entry = raw.strip().lower()
         if not entry or entry.startswith("#"):
             continue
-        if _DOMAIN_RE.match(entry):
+        if _is_valid_domain(entry):
             domains.setdefault(entry)
         else:
             invalid.append(f"line {lineno}: {entry!r}")
@@ -140,16 +147,25 @@ def check_http(domain: str, timeout: float = DEFAULT_TIMEOUT) -> str:
         status = _request_status(url, "HEAD", timeout)
         if status == http.client.METHOD_NOT_ALLOWED:
             status = _request_status(url, "GET", timeout)
-    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as exc:
+    except (
+        urllib.error.URLError,
+        http.client.HTTPException,
+        OSError,
+        TypeError,
+        ValueError,
+    ) as exc:
         return _unreachable(exc)
     explanation = http.client.responses.get(status, "Unknown Status")
     return f"{status} - {explanation}"
 
 
 def _whois_field(info: Any, name: str) -> Any:
-    if isinstance(info, dict):
-        return info.get(name)
-    return getattr(info, name, None)
+    """Read *name* from a WHOIS result; any access failure yields None."""
+    try:
+        return info.get(name) if isinstance(info, dict) else getattr(info, name, None)
+    # pylint: disable-next=broad-exception-caught
+    except Exception:
+        return None
 
 
 def check_whois(domain: str, whois_module: Any) -> tuple[str, ...]:
@@ -298,6 +314,11 @@ def main(argv: list[str] | None = None) -> int:
         and args.validated_output.resolve() == args.output.resolve()
     ):
         parser.error("--validated-output must differ from --output")
+    domains_path = args.domains.resolve()
+    if args.output.resolve() == domains_path:
+        parser.error("--output must differ from --domains")
+    if args.validated_output is not None and args.validated_output.resolve() == domains_path:
+        parser.error("--validated-output must differ from --domains")
 
     try:
         domains = load_domains(args.domains)
@@ -306,11 +327,15 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     whois_module = None if args.no_whois else import_whois()
-    results = run_checks(domains, args.output, args.timeout, not args.no_whois, whois_module)
-    print(f"Domain testing complete. Results saved in '{args.output}'")
-    if args.validated_output is not None:
-        count = write_validated_domains(results, args.validated_output)
-        print(f"Validated domains saved in '{args.validated_output}' ({count} domain(s))")
+    try:
+        results = run_checks(domains, args.output, args.timeout, not args.no_whois, whois_module)
+        print(f"Domain testing complete. Results saved in '{args.output}'")
+        if args.validated_output is not None:
+            count = write_validated_domains(results, args.validated_output)
+            print(f"Validated domains saved in '{args.validated_output}' ({count} domain(s))")
+    except OSError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     return 0
 
 

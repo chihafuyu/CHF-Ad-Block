@@ -21,7 +21,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 # pylint: disable=wrong-import-position
-from validate_blocklist import RULE_RE  # noqa: E402
+from add_from_inbox import render_domain_sections  # noqa: E402
+from validate_blocklist import RULE_RE, read_text_file, write_report  # noqa: E402
 
 MAX_DISPLAY_DOMAINS = 100
 
@@ -45,40 +46,25 @@ def diff_blocklist_domains(
     return sorted(head_domains - base_domains), sorted(base_domains - head_domains)
 
 
-def _append_domain_section(lines: list[str], title: str, domains: list[str]) -> None:
-    """Append a capped bullet list of *domains* to *lines* when non-empty."""
-    if not domains:
-        return
-    lines.append(f"**{title} ({len(domains)}):**")
-    for domain in domains[:MAX_DISPLAY_DOMAINS]:
-        safe = domain.replace("`", "'")[:200]
-        lines.append(f"- `{safe}`")
-    if len(domains) > MAX_DISPLAY_DOMAINS:
-        lines.append(f"- ... and {len(domains) - MAX_DISPLAY_DOMAINS} more")
-    lines.append("")
-
-
 def format_pr_body(net_added: list[str], net_removed: list[str], latest_report: str = "") -> str:
     """Render the PR body showing cumulative PR diffs and the latest run."""
     lines = ["### CHF-Ad-Block: pull request summary", ""]
     if not net_added and not net_removed:
         lines.extend(["No net domain changes relative to the base branch.", ""])
     else:
-        _append_domain_section(lines, "Net added in this PR", net_added)
-        _append_domain_section(lines, "Net removed in this PR", net_removed)
+        lines.extend(
+            render_domain_sections(
+                (
+                    ("Net added in this PR", net_added),
+                    ("Net removed in this PR", net_removed),
+                ),
+                cap=MAX_DISPLAY_DOMAINS,
+            )
+        )
     report = latest_report.strip()
     if report:
         lines.extend(["---", "", "**Latest run:**", "", report, ""])
     return "\n".join(lines).rstrip() + "\n"
-
-
-def _read_text(path: Path) -> str | None:
-    """Read UTF-8 text from *path*, or None (error printed) on failure."""
-    try:
-        return path.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError) as exc:
-        print(f"error: cannot read {path}: {exc}", file=sys.stderr)
-        return None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -92,27 +78,21 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, required=True, help="write PR body markdown here")
     args = parser.parse_args(argv)
 
-    base_text = _read_text(args.base)
-    head_text = _read_text(args.head)
+    base_text = read_text_file(args.base)
+    head_text = read_text_file(args.head)
     if base_text is None or head_text is None:
         return 2
 
     latest_report = ""
     if args.latest_report is not None:
-        loaded = _read_text(args.latest_report)
+        loaded = read_text_file(args.latest_report)
         if loaded is None:
             return 2
         latest_report = loaded
 
     net_added, net_removed = diff_blocklist_domains(base_text.splitlines(), head_text.splitlines())
     body = format_pr_body(net_added, net_removed, latest_report)
-    try:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(body, encoding="utf-8", newline="\n")
-    except OSError as exc:
-        print(f"error: cannot write {args.output}: {exc}", file=sys.stderr)
-        return 2
-    return 0
+    return 0 if write_report(args.output, body) else 2
 
 
 if __name__ == "__main__":

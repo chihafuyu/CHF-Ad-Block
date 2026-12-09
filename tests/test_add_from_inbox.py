@@ -66,6 +66,13 @@ def test_extract_keeps_url_line_whole_and_drops_bullets() -> None:
     assert inbox.extract_candidates(text) == ["a.example.com", "https://b.example.com/x?y=1,z=2"]
 
 
+def test_extract_comment_mentioning_heading_does_not_start_section() -> None:
+    # A comment line that merely mentions the heading phrase must not flip
+    # plain (heading-less) input into section mode and swallow later lines.
+    text = "# domains to add later\nfirst.example.com\n\n### Notes\nsecond.example.com\n"
+    assert inbox.extract_candidates(text) == ["first.example.com", "second.example.com"]
+
+
 def test_extract_false_positive_form_section_only() -> None:
     text = (
         "### Blocked domain(s)\n\n"
@@ -83,7 +90,14 @@ def test_process_mixed_candidates(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(inbox, "resolves", lambda domain: domain != "dead.example.com")
     _lines, report = inbox.process_candidates(
         SAMPLE,
-        ["c.example.com", "a.example.com", "dead.example.com", "not a domain!", "C.example.com"],
+        [
+            "c.example.com",
+            "a.example.com",
+            "dead.example.com",
+            "not a domain!",
+            "not a domain!",
+            "C.example.com",
+        ],
     )
     assert report == {
         "added": ["c.example.com"],

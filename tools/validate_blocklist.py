@@ -15,9 +15,11 @@ Exits ``0`` when valid, ``1`` on validation errors, ``2`` on read errors.
 from __future__ import annotations
 
 import argparse
-import ipaddress
+import os
 import re
+import stat
 import sys
+import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -46,14 +48,14 @@ MAX_LINE_LENGTH = 256  # keeps the file parseable with a small fixed line buffer
 
 
 def is_valid_domain(domain: str) -> bool:
-    """Return True for a plain lowercase hostname (not an IP literal)."""
+    """Return True for a plain lowercase hostname.
+
+    IP literals are rejected via their all-numeric final label (which also
+    rejects pseudo-IPs such as ``999.999.999.999``).
+    """
     if not DOMAIN_RE.match(domain):
         return False
-    try:
-        ipaddress.ip_address(domain)
-    except ValueError:
-        return True
-    return False
+    return not domain.rsplit(".", 1)[1].isdigit()
 
 
 def _line_format_errors(line: str, lineno: int) -> list[str]:
@@ -129,7 +131,6 @@ def validate_text(text: str) -> list[str]:
     in_metadata = True
     previous: str | None = None
     first_content_seen = False
-    rules = 0
     for lineno, line in enumerate(text.splitlines(), start=1):
         errors.extend(_line_format_errors(line, lineno))
         stripped = line.strip()
@@ -149,10 +150,10 @@ def validate_text(text: str) -> list[str]:
                 f"line {lineno}: comment/section lines are not allowed (single sorted list)"
             )
             continue
-        rules += 1
         rule_errors, previous = _rule_errors(stripped, lineno, seen, previous)
         errors.extend(rule_errors)
 
+    rules = count_rules(text)
     for key in REQUIRED_METADATA:
         if key not in metadata:
             errors.append(f"missing required metadata field: ! {key}:")
@@ -162,9 +163,77 @@ def validate_text(text: str) -> list[str]:
     return errors
 
 
+def _count_rule_lines(lines: list[str]) -> int:
+    """Count ``||domain^`` rule lines in *lines*."""
+    return sum(1 for line in lines if RULE_RE.match(line.strip()))
+
+
 def count_rules(text: str) -> int:
     """Return how many lines are ``||domain^`` rules."""
-    return sum(1 for line in text.splitlines() if RULE_RE.match(line.strip()))
+    return _count_rule_lines(text.splitlines())
+
+
+def read_text_file(path: Path) -> str | None:
+    """Read *path* as UTF-8 text, or None (error already printed) on failure."""
+    try:
+        return path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        print(f"error: cannot read {path}: {exc}", file=sys.stderr)
+        return None
+
+
+def read_lines(path: Path) -> list[str] | None:
+    """Read *path* and split it into lines, or None on failure."""
+    text = read_text_file(path)
+    return None if text is None else text.splitlines()
+
+
+def write_text_atomic(path: Path, text: str) -> None:
+    """Write *text* to *path* atomically via a temporary file in the same directory.
+
+    The previous content survives any failure before the rename. Raises
+    ``OSError`` on failure (the temporary file is cleaned up).
+    """
+    descriptor, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as stream:
+            descriptor = -1  # the stream owns the descriptor from here on
+            stream.write(text)
+            stream.flush()
+            os.fsync(stream.fileno())
+        try:
+            mode = stat.S_IMODE(path.stat().st_mode)
+        except OSError:
+            mode = 0o644
+        tmp_path.chmod(mode)
+        os.replace(tmp_path, path)
+    except BaseException:
+        if descriptor != -1:
+            os.close(descriptor)
+        tmp_path.unlink(missing_ok=True)
+        raise
+
+
+def write_blocklist_lines(path: Path, lines: list[str]) -> bool:
+    """Write blocklist *lines* atomically; False (error printed) on I/O failure."""
+    try:
+        write_text_atomic(path, "\n".join(lines) + "\n")
+    except OSError as exc:
+        print(f"error: cannot write {path}: {exc}", file=sys.stderr)
+        return False
+    return True
+
+
+def write_report(path: Path, text: str) -> bool:
+    """Write a report file (creating parent directories); False on I/O error."""
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write_text_atomic(path, text)
+    except OSError as exc:
+        print(f"error: cannot write {path}: {exc}", file=sys.stderr)
+        return False
+    return True
 
 
 ENTRY_COUNT_RE = re.compile(r"^! Number of entries:.*$")
@@ -195,8 +264,13 @@ def refresh_header(lines: list[str], now: datetime | None = None) -> bool:
     changed. Shared by every tool that writes the blocklist, so the
     pro-format header never goes stale.
     """
-    stamp = now or datetime.now(UTC)
-    rule_count = sum(1 for line in lines if RULE_RE.match(line.strip()))
+    if now is None:
+        stamp = datetime.now(UTC)
+    elif now.tzinfo is None:
+        stamp = now.replace(tzinfo=UTC)
+    else:
+        stamp = now.astimezone(UTC)
+    rule_count = _count_rule_lines(lines)
     replacements = (
         (ENTRY_COUNT_RE, f"! Number of entries: {rule_count}"),
         (LAST_MODIFIED_RE, f"! Last modified: {format_last_modified(stamp)}"),
@@ -212,7 +286,7 @@ def refresh_header(lines: list[str], now: datetime | None = None) -> bool:
     return changed
 
 
-def fix_entry_count(text: str, now: datetime | None = None) -> tuple[str, bool]:
+def refresh_header_text(text: str, now: datetime | None = None) -> tuple[str, bool]:
     """Refresh the header fields in *text*; return ``(new_text, changed)``.
 
     The text is normalized to LF endings with a trailing newline when a
@@ -241,17 +315,15 @@ def main(argv: list[str] | None = None) -> int:
         help="refresh ! Number of entries and header timestamps before validating",
     )
     args = parser.parse_args(argv)
-    try:
-        text = args.path.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError) as exc:
-        print(f"error: cannot read {args.path}: {exc}", file=sys.stderr)
+    text = read_text_file(args.path)
+    if text is None:
         return 2
 
     if args.fix_entries:
-        text, changed = fix_entry_count(text)
+        text, changed = refresh_header_text(text)
         if changed:
             try:
-                args.path.write_text(text, encoding="utf-8", newline="\n")
+                write_text_atomic(args.path, text)
             except OSError as exc:
                 print(f"error: cannot write {args.path}: {exc}", file=sys.stderr)
                 return 2

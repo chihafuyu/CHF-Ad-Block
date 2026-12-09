@@ -51,6 +51,21 @@ def test_load_domains_rejects_invalid_lines(tmp_path: Path) -> None:
         ti.load_domains(path)
 
 
+def test_load_domains_rejects_ip_literal_and_numeric_tld(tmp_path: Path) -> None:
+    path = tmp_path / "domains.txt"
+    path.write_text("192.0.2.1\nexample.123\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="invalid domain"):
+        ti.load_domains(path)
+
+
+def test_load_domains_accepts_underscore_labels(tmp_path: Path) -> None:
+    # Parity with tools/validate_blocklist: underscore labels exist in the
+    # wild (and in this blocklist), so candidates using them must load.
+    path = tmp_path / "domains.txt"
+    path.write_text("a_b.example.com\n", encoding="utf-8")
+    assert ti.load_domains(path) == ["a_b.example.com"]
+
+
 def test_load_domains_rejects_empty_file(tmp_path: Path) -> None:
     path = tmp_path / "domains.txt"
     path.write_text("\n# only a comment\n", encoding="utf-8")
@@ -262,6 +277,23 @@ def test_main_validated_output_lists_only_resolving_domains(
     log_text = output.read_text(encoding="utf-8")
     assert "Domain: example.com" in log_text
     assert "Domain: missing.example" in log_text
+
+
+def test_main_rejects_output_same_as_domains(tmp_path: Path) -> None:
+    domains = tmp_path / "domains.txt"
+    domains.write_text("example.com\n", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        ti.main(["--domains", str(domains), "--output", str(domains), "--no-whois"])
+    # The candidate file must survive the rejected run untouched.
+    assert domains.read_text(encoding="utf-8") == "example.com\n"
+
+
+def test_main_unwritable_output_returns_2(tmp_path: Path) -> None:
+    domains = tmp_path / "domains.txt"
+    domains.write_text("example.com\n", encoding="utf-8")
+    missing_dir_output = tmp_path / "no-such-dir" / "log.txt"
+    rc = ti.main(["--domains", str(domains), "--output", str(missing_dir_output), "--no-whois"])
+    assert rc == 2
 
 
 def test_main_rejects_validated_output_same_as_log(tmp_path: Path) -> None:

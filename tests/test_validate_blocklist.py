@@ -7,6 +7,8 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location(
     "validate_blocklist", ROOT / "tools" / "validate_blocklist.py"
@@ -66,6 +68,35 @@ def test_ip_literal_is_rejected() -> None:
     assert any("invalid domain or IP literal" in e for e in errors)
 
 
+def test_numeric_tld_and_pseudo_ip_are_rejected() -> None:
+    for bad in ("||example.123^\n", "||999.999.999.999^\n"):
+        errors = validate_blocklist.validate_text(VALID + bad)
+        assert any("invalid domain or IP literal" in e for e in errors), bad
+
+
+def test_entries_count_ignores_malformed_lines() -> None:
+    # A malformed line is its own error; it must not inflate the rule count
+    # compared against ! Number of entries (declared 2 == 2 valid rules).
+    errors = validate_blocklist.validate_text(VALID + "0.0.0.0 example.org\n")
+    assert not any("Number of entries is" in e for e in errors)
+
+
+def test_write_text_atomic_success(tmp_path: Path) -> None:
+    target = tmp_path / "out.txt"
+    validate_blocklist.write_text_atomic(target, "hello\n")
+    assert target.read_text(encoding="utf-8") == "hello\n"
+    assert [p.name for p in tmp_path.iterdir()] == ["out.txt"]
+
+
+def test_write_text_atomic_failure_preserves_destination(tmp_path: Path) -> None:
+    target = tmp_path / "out.txt"
+    target.mkdir()  # replacing a file onto a directory must fail cleanly
+    with pytest.raises(OSError):
+        validate_blocklist.write_text_atomic(target, "hello\n")
+    assert target.is_dir()
+    assert [p.name for p in tmp_path.iterdir()] == ["out.txt"]
+
+
 def test_wildcard_path_and_app_rules_are_rejected() -> None:
     for bad in ("||i-*.example.com^\n", "||example.com/ads^\n", "||example.com^$app=com.example\n"):
         errors = validate_blocklist.validate_text(VALID + bad)
@@ -103,26 +134,26 @@ def test_number_of_entries_mismatch_is_rejected() -> None:
     assert any("Number of entries is 999" in e for e in errors)
 
 
-def test_fix_entry_count_rewrites_wrong_value_and_timestamps() -> None:
+def test_refresh_header_text_rewrites_wrong_value_and_timestamps() -> None:
     wrong = VALID.replace("Number of entries: 2", "Number of entries: 999")
-    fixed, changed = validate_blocklist.fix_entry_count(wrong, now=FROZEN)
+    fixed, changed = validate_blocklist.refresh_header_text(wrong, now=FROZEN)
     assert changed is True
     assert "! Number of entries: 2" in fixed
     assert "! Last modified: 06 Dec 2026 02:08 UTC" in fixed
     assert "! Version: 2026.1206.0208.41" in fixed
     assert validate_blocklist.validate_text(fixed) == []
-    again, changed_again = validate_blocklist.fix_entry_count(fixed, now=FROZEN)
+    again, changed_again = validate_blocklist.refresh_header_text(fixed, now=FROZEN)
     assert changed_again is False
     assert again == fixed
 
 
-def test_fix_entry_count_without_header_lines_is_unchanged() -> None:
+def test_refresh_header_text_without_header_lines_is_unchanged() -> None:
     no_header = (
         VALID.replace("! Number of entries: 2\n", "")
         .replace("! Last modified: 01 Jan 2026 00:00 UTC\n", "")
         .replace("! Version: 2026-01-01\n", "")
     )
-    fixed, changed = validate_blocklist.fix_entry_count(no_header, now=FROZEN)
+    fixed, changed = validate_blocklist.refresh_header_text(no_header, now=FROZEN)
     assert changed is False
     assert fixed == no_header
 

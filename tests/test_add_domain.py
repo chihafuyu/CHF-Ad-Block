@@ -94,6 +94,13 @@ def test_insert_at_beginning_and_end() -> None:
     assert "! Number of entries: 5" in new_lines
 
 
+def test_insert_after_last_rule_keeps_trailing_lines_after_it() -> None:
+    lines = [*SAMPLE, "# footer"]
+    new_lines, added, _skipped = add_domain.insert_domains(lines, ["zz.example.com"])
+    assert added == ["zz.example.com"]
+    assert new_lines[-2:] == ["||zz.example.com^", "# footer"]
+
+
 def test_insert_refreshes_header_timestamps() -> None:
     frozen = datetime(2026, 12, 6, 2, 8, 41, tzinfo=UTC)
     new_lines, _added, _skipped = add_domain.insert_domains(SAMPLE, ["c.example.com"], now=frozen)

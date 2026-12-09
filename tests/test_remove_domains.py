@@ -34,7 +34,13 @@ SAMPLE = [
 def test_process_removal_mixed_candidates() -> None:
     new_lines, report = remove.process_removal(
         SAMPLE,
-        ["b.example.com", "missing.example.com", "not a domain!", "B.example.com"],
+        [
+            "b.example.com",
+            "missing.example.com",
+            "not a domain!",
+            "not a domain!",
+            "B.example.com",
+        ],
         now=FROZEN,
     )
     assert report == {

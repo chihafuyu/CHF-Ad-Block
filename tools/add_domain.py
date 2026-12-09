@@ -23,16 +23,22 @@ import argparse
 import re
 import socket
 import sys
+from bisect import bisect_left
 from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 # pylint: disable-next=wrong-import-position
-from validate_blocklist import is_valid_domain, refresh_header  # noqa: E402
+from validate_blocklist import (
+    RULE_RE,
+    is_valid_domain,
+    read_lines,
+    refresh_header,
+    write_blocklist_lines,
+)  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BLOCKLIST = REPO_ROOT / "CHF-Ad-Block.txt"
-RULE_RE = re.compile(r"^\|\|([a-z0-9._\-]+)\^$")
 
 
 def normalize_domain(raw: str) -> str:
@@ -58,6 +64,22 @@ def normalize_domain(raw: str) -> str:
     if not is_valid_domain(value):
         raise ValueError(f"invalid domain: {raw!r}")
     return value
+
+
+def normalize_candidates(raw_candidates: list[str]) -> tuple[list[str], list[str]]:
+    """Normalize inbox candidates, collecting de-duplicated invalid raw values.
+
+    The inbox tools report outcomes per candidate, so invalid inputs are
+    returned verbatim (de-duplicated, order preserved) instead of errors.
+    """
+    normalized: list[str] = []
+    invalid: list[str] = []
+    for raw in raw_candidates:
+        try:
+            normalized.append(normalize_domain(raw))
+        except ValueError:
+            invalid.append(raw)
+    return normalized, list(dict.fromkeys(invalid))
 
 
 def resolves(domain: str) -> bool:
@@ -88,17 +110,33 @@ def _apply_alive_gate(skip_check: bool, domains: list[str]) -> list[str]:
     return alive
 
 
-def _insertion_index(lines: list[str], domain: str) -> int:
-    """Index at which ``||domain^`` belongs to keep the rules sorted."""
-    insert_at = len(lines)
+def _insertion_positions(lines: list[str], added_sorted: list[str]) -> dict[int, list[str]]:
+    """Map line indexes to new rule lines to emit before that index.
+
+    Positions come from bisecting the existing rule domains, so building
+    the plan is O((lines + added) log lines) instead of rescanning the
+    whole file for every inserted domain. A domain larger than every
+    existing rule goes right after the last rule line; with no rules at
+    all, new rules go at the end of the file.
+    """
+    rule_indexes: list[int] = []
+    rule_domains: list[str] = []
     for index, line in enumerate(lines):
         match = RULE_RE.match(line.strip())
-        if match is None:
-            continue
-        insert_at = index + 1
-        if match.group(1) > domain:
-            return index
-    return insert_at
+        if match:
+            rule_indexes.append(index)
+            rule_domains.append(match.group(1))
+    positions: dict[int, list[str]] = {}
+    for domain in added_sorted:
+        pos = bisect_left(rule_domains, domain)
+        if pos < len(rule_indexes):
+            insert_at = rule_indexes[pos]
+        elif rule_indexes:
+            insert_at = rule_indexes[-1] + 1
+        else:
+            insert_at = len(lines)
+        positions.setdefault(insert_at, []).append(f"||{domain}^")
+    return positions
 
 
 def insert_domains(
@@ -122,34 +160,34 @@ def insert_domains(
         else:
             existing.add(domain)
             added.append(domain)
-    new_lines = list(lines)
-    for domain in sorted(added, reverse=True):
-        new_lines.insert(_insertion_index(new_lines, domain), f"||{domain}^")
+    positions = _insertion_positions(lines, sorted(added))
+    new_lines: list[str] = []
+    for index, line in enumerate(lines):
+        new_lines.extend(positions.get(index, ()))
+        new_lines.append(line)
+    new_lines.extend(positions.get(len(lines), ()))
     if added:
         refresh_header(new_lines, now)
     return new_lines, added, skipped
 
 
-def _read_file_inputs(path: Path) -> list[str]:
-    """Read raw entries from a domain list file (blank/``#`` lines skipped)."""
-    entries: list[str] = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        entry = line.strip()
-        if entry and not entry.startswith(("#", "!")):
-            entries.append(entry)
-    return entries
-
-
 def _collect_inputs(args: argparse.Namespace) -> list[str] | None:
-    """Gather raw inputs from positional domains plus ``--file``; None on I/O error."""
+    """Gather raw inputs from positional domains plus ``--file``; None on I/O error.
+
+    File entries are read through the shared ``read_lines`` helper, so a
+    missing or non-UTF-8 file is a clean error here instead of a traceback.
+    Blank lines and ``#``/``!`` lines in the file are ignored.
+    """
     raw_inputs = list(args.domains)
     if args.file is None:
         return raw_inputs
-    try:
-        raw_inputs.extend(_read_file_inputs(args.file))
-    except OSError as exc:
-        print(f"error: cannot read {args.file}: {exc}", file=sys.stderr)
+    file_lines = read_lines(args.file)
+    if file_lines is None:
         return None
+    for line in file_lines:
+        entry = line.strip()
+        if entry and not entry.startswith(("#", "!")):
+            raw_inputs.append(entry)
     return raw_inputs
 
 
@@ -165,13 +203,34 @@ def _normalize_inputs(raw_inputs: list[str]) -> tuple[list[str], list[str]]:
     return normalized, errors
 
 
-def _read_blocklist(path: Path) -> list[str] | None:
-    """Read blocklist lines, or None (error already printed) on failure."""
-    try:
-        return path.read_text(encoding="utf-8").splitlines()
-    except (OSError, UnicodeDecodeError) as exc:
-        print(f"error: cannot read {path}: {exc}", file=sys.stderr)
-        return None
+def _prepare_inputs(
+    parser: argparse.ArgumentParser, args: argparse.Namespace
+) -> tuple[list[str] | None, int]:
+    """Collect, normalize, and DNS-gate CLI inputs.
+
+    Returns ``(domains, 0)`` on success or ``(None, exit_code)`` after
+    printing the problem (1 invalid input, 2 unreadable --file).
+    """
+    raw_inputs = _collect_inputs(args)
+    if raw_inputs is None:
+        return None, 2
+    if not raw_inputs:
+        parser.error("give at least one domain or a --file with domains")
+    normalized, errors = _normalize_inputs(raw_inputs)
+    if errors:
+        for error in errors:
+            print(f"error: {error}", file=sys.stderr)
+        return None, 1
+    return _apply_alive_gate(args.no_check_alive, normalized), 0
+
+
+def add_no_check_alive_argument(parser: argparse.ArgumentParser) -> None:
+    """Add the shared ``--no-check-alive`` flag to *parser*."""
+    parser.add_argument(
+        "--no-check-alive",
+        action="store_true",
+        help="skip the DNS existence check (offline use)",
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -181,31 +240,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--file", type=Path, help="file with one domain per line")
     parser.add_argument("--blocklist", type=Path, default=DEFAULT_BLOCKLIST, help="blocklist file")
     parser.add_argument("--dry-run", action="store_true", help="show what would be added")
-    parser.add_argument(
-        "--no-check-alive",
-        action="store_true",
-        help="skip the DNS existence check (offline use)",
-    )
+    add_no_check_alive_argument(parser)
     args = parser.parse_args(argv)
 
-    raw_inputs = _collect_inputs(args)
-    if raw_inputs is None:
-        return 2
-    if not raw_inputs:
-        parser.error("give at least one domain or a --file with domains")
-
-    normalized, errors = _normalize_inputs(raw_inputs)
-    if errors:
-        for error in errors:
-            print(f"error: {error}", file=sys.stderr)
-        return 1
-
-    normalized = _apply_alive_gate(args.no_check_alive, normalized)
+    normalized, exit_code = _prepare_inputs(parser, args)
+    if normalized is None:
+        return exit_code
     if not normalized:
         print("Nothing to add.")
         return 0
 
-    lines = _read_blocklist(args.blocklist)
+    lines = read_lines(args.blocklist)
     if lines is None:
         return 2
     new_lines, added, skipped = insert_domains(lines, normalized)
@@ -218,7 +263,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.dry_run:
         print("Would add:")
     else:
-        args.blocklist.write_text("\n".join(new_lines) + "\n", encoding="utf-8", newline="\n")
+        if not write_blocklist_lines(args.blocklist, new_lines):
+            return 2
         print(f"Added {len(added)} domain(s) to {args.blocklist}:")
     for domain in added:
         print(f"  ||{domain}^")

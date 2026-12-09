@@ -85,6 +85,15 @@ def test_prune_lines_removes_dead_and_updates_count() -> None:
     assert new_lines[0] == "[Adblock Plus]"
 
 
+def test_prune_lines_empty_dead_is_a_noop_copy() -> None:
+    frozen = datetime(2030, 1, 1, tzinfo=UTC)
+    new_lines = prune.prune_lines(SAMPLE, set(), now=frozen)
+    assert new_lines == SAMPLE
+    assert new_lines is not SAMPLE
+    # No dead domains -> no header refresh side effect.
+    assert "! Last modified: 01 Jan 2026 00:00 UTC" in new_lines
+
+
 def _write_sample(path: Path) -> None:
     path.write_text("\n".join(SAMPLE) + "\n", encoding="utf-8")
 
