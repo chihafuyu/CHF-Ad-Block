@@ -3,6 +3,12 @@ name: Remove false-positive domains
 "on":
   issues:
     types: [opened]
+  workflow_dispatch:
+    inputs:
+      domains:
+        description: Domains to remove, one per line
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -16,6 +22,7 @@ concurrency:
 jobs:
   remove-domains:
     if: >-
+      github.event_name == 'workflow_dispatch' ||
       startsWith(github.event.issue.title, '[False positive]') ||
       contains(github.event.issue.body, 'Blocked domain(s)')
     runs-on: ubuntu-latest
@@ -39,7 +46,11 @@ jobs:
           set -euo pipefail
           cp -r tools "$RUNNER_TEMP/tools"
           echo "TOOLS_DIR=$RUNNER_TEMP/tools" >> "$GITHUB_ENV"
-          BRANCH="remove-false-positives/issue-${ISSUE_NUMBER}"
+          if [ -n "$ISSUE_NUMBER" ]; then
+            BRANCH="remove-false-positives/issue-${ISSUE_NUMBER}"
+          else
+            BRANCH="remove-false-positives/manual"
+          fi
           echo "name=$BRANCH" >> "$GITHUB_OUTPUT"
           EXISTING_URL=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url' 2>/dev/null || true)
           echo "existing_url=$EXISTING_URL" >> "$GITHUB_OUTPUT"
@@ -62,9 +73,14 @@ jobs:
       - name: Extract candidates
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
+          INPUT_DOMAINS: ${{ inputs.domains }}
         run: |
           set -euo pipefail
-          printf '%s' "$ISSUE_BODY" > queue.txt
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            printf '%s' "$INPUT_DOMAINS" > queue.txt
+          else
+            printf '%s' "$ISSUE_BODY" > queue.txt
+          fi
 
       - name: Remove listed domains
         run: |
@@ -105,6 +121,11 @@ jobs:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
           set -euo pipefail
+          if [ -n "$ISSUE_NUMBER" ]; then
+            TITLE="Remove false-positive domains from issue #${ISSUE_NUMBER}"
+          else
+            TITLE="Remove false-positive domains (manual workflow run)"
+          fi
           BASE_SHA=$(git merge-base origin/main HEAD)
           git show "${BASE_SHA}:CHF-Ad-Block.txt" > base-blocklist.txt
           python "$TOOLS_DIR/pr_summary.py" \
@@ -118,7 +139,7 @@ jobs:
             gh pr edit "$PR_URL" --body-file pr-body.md
             gh pr comment "$PR_URL" --body-file report.md
           else
-            PR_URL=$(gh pr create --base main --head "$BRANCH" --title "Remove false-positive domains from issue #${ISSUE_NUMBER}" --body-file pr-body.md)
+            PR_URL=$(gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file pr-body.md)
           fi
           echo "url=$PR_URL" >> "$GITHUB_OUTPUT"
           echo "$PR_URL"
@@ -132,6 +153,7 @@ jobs:
           fi
 
       - name: Comment result on issue
+        if: github.event_name == 'issues'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}

@@ -73,6 +73,8 @@ The same flow is available from the **Actions** tab via the "Add domains" workfl
 
 If a listed domain breaks a website or app, open an issue and choose the **False positive** template, then paste the blocked domain(s) exactly as shown in the query log. The workflow checks which of them are actually in `CHF-Ad-Block.txt` and opens a removal pull request for maintainer review (later reports on the same issue update the same pull request); nothing is removed from the main branch until that pull request is merged. The workflow comments the outcome (removed / not in this list / invalid) on the issue, which stays open for discussion until the change is merged or closed by the maintainer.
 
+As the maintainer you can skip the issue entirely: run the **Remove false-positive domains** workflow from the Actions tab, paste the domain(s) to remove (separated by spaces or commas, since that form is a single-line input), and it creates the same review pull request directly — no issue required.
+
 ### ESP32 (ESP32-S3-N16R8) use
 
 `CHF-Ad-Block.txt` is built to be parsed by tiny firmware:
