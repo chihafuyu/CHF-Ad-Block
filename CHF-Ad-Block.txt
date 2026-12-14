@@ -8,10 +8,10 @@
 ! Issues: https://github.com/chihafuyu/CHF-Ad-Block/issues
 ! Disclaimer: https://github.com/chihafuyu/CHF-Ad-Block/blob/main/README.md#disclaimer
 ! Expires: 4 days
-! Last modified: 08 Dec 2026 15:17 UTC
-! Version: 2026.1208.1517.44
+! Last modified: 14 Dec 2026 07:25 UTC
+! Version: 2026.1214.0725.28
 ! Syntax: AdBlock
-! Number of entries: 1456
+! Number of entries: 1455
 !
 
 ||00347.apps.outfit7.com^
@@ -153,7 +153,6 @@
 ||api-spe.isnssdk.com^
 ||api-spe.sgsnssdk.com^
 ||api-test-pcs.snssdk.com^
-||api-verification.tiktokshop.com^
 ||api.accelerator.intl.miui.com^
 ||api.activity.browser.intl.miui.com^
 ||api.ad.intl.xiaomi.com^
